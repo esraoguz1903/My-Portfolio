@@ -1,0 +1,257 @@
+    @using My_Portfolio.Models.Classes
+    @model List<Experience>
+    @{
+        ViewBag.Title = "Deneyim";
+        Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    }
+
+    <!-- Sayfa Başlığı ve Aksiyon Butonu -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-3 border-bottom" style="border-color: rgba(255,255,255,0.05) !important;">
+        <div class="mb-3 mb-md-0">
+            <h2 style="font-weight: 700; color: var(--text-primary); margin-bottom: 5px;">İş Deneyimlerim</h2>
+            <p style="color: var(--text-secondary); margin: 0; font-size: 15px;">Kariyer geçmişinizi ve çalıştığınız firmaları buradan ekleyip güncelleyebilirsiniz.</p>
+        </div>
+        <div>
+            <!-- Buton Modal'ı tetikler (data-bs-toggle="modal" ve data-bs-target="#addExperienceModal") -->
+            <button type="button" class="btn btn-add-new" data-bs-toggle="modal" data-bs-target="#addExperienceModal" style="background-color: var(--accent-color); color: #fff; border: none; font-weight: 600; padding: 10px 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(56, 189, 248, 0.3);">
+                <i class="bi bi-plus-circle me-2"></i> Yeni Deneyim Ekle
+            </button>
+        </div>
+    </div>
+
+    <!-- Deneyim Listesi Tablosu -->
+    <div class="card border-0" style="background-color: rgba(255,255,255,0.02); border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table custom-table table-hover mb-0" style="color: var(--text-primary); border-collapse: separate; border-spacing: 0;">
+                    <thead style="background-color: rgba(255,255,255,0.03);">
+                        <tr>
+                            <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); border-top-left-radius: 15px;">Çalışma Dönemi</th>
+                            <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05);">Firma / Şirket</th>
+                            <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05);">Pozisyon</th>
+                            <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05);">Açıklama</th>
+                            <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: right; border-top-right-radius: 15px;">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var x in Model)
+                        {
+                            <!-- Örnek Kayıt 1 -->
+                            <tr style="transition: all 0.3s ease;">
+                                <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                    <span class="badge custom-badge" style="background-color: rgba(56, 189, 248, 0.1); color: var(--accent-color); padding: 8px 12px; font-size: 13px; font-weight: 600; border: 1px solid rgba(56, 189, 248, 0.2);">
+                                        @x.StartYear - @x.EndYear
+                                    </span>
+                                </td>
+                                <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box me-3" style="width: 40px; height: 40px; background-color: rgba(255,255,255,0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-primary);">
+                                            <i class="bi bi-buildings" style="font-size: 18px;"></i>
+                                        </div>
+                                        <div>
+                                            <h6 style="margin: 0; font-weight: 600; font-size: 15px;">@x.CompanyName</h6>
+                                            <small style="color: var(--text-secondary); font-size: 13px;">@x.Location</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                    <span style="font-weight: 500;">@x.JobTitle</span>
+                                </td>
+                                <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                    <span style="font-weight: 500;">@x.Description</span>
+                                </td>
+                                <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02); text-align: right;">
+                                    <!-- Güncelle Butonu Modal'ı tetikler -->
+                                    <button type="button" class="btn btn-sm btn-action btn-edit me-2" data-bs-toggle="modal" data-bs-target="#editExperienceModal_@x.Id" title="Düzenle">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </button>
+                                    <a href="/Admin/DeneyimSİl/@x.Id" class="btn btn-sm btn-action btn-delete" title="Sil" onclick="return confirm('Bu deneyimi silmek istediğinize emin misiniz?');">
+                                        <i class="bi bi-trash3"></i>
+                                    </a>
+                                </td>
+
+                            </tr>
+                            <!-- ========================================== -->
+                            <!-- 2) DENEYİM GÜNCELLE MODALI (POPUP FORM)    -->
+                            <!-- ========================================== -->
+                            <div class="modal fade" id="editExperienceModal_@x.Id" tabindex="-1" aria-labelledby="editExperienceModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered modal-lg">
+                                    <div class="modal-content custom-modal">
+                                        <div class="modal-header border-bottom-0 pb-0">
+                                            <h5 class="modal-title" id="editExperienceModalLabel" style="font-weight: 700; color: var(--text-primary);"><i class="bi bi-pencil-square me-2 text-success"></i>Deneyim Güncelle</h5>
+                                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body p-4">
+                                            <form id="editForm_@x.Id" method="post" action="/Admin/DeneyimGuncelle/@x.Id">
+                                                <input type="hidden" name="Id" value="@x.Id" />
+                                                <!-- Gerçek projede buradaki inputların value="" değerleri veritabanından dolu gelecek -->
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Şirket / Firma Adı</label>
+                                                        <input type="text" name="CompanyName" class="form-control custom-input" value="@x.CompanyName" required>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Çalıştığınız Pozisyon</label>
+                                                        <input type="text" name="JobTitle" class="form-control custom-input" value="@x.JobTitle" required>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Konum / Şehir</label>
+                                                        <input type="text" name="Location" class="form-control custom-input" value=@x.Location required>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Başlangıç Tarihi</label>
+                                                        <input type="text" name="StartYear" class="form-control custom-input" value="@x.StartYear">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Bitiş Tarihi</label>
+                                                        <input type="text" name="EndYear" class="form-control custom-input" placeholder="Devam ediyorsa boş bırakın" value="@x.EndYear">
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">İş Tanımı</label>
+                                                        <textarea name="Description" class="form-control custom-input" rows="4">@x.Description</textarea>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="modal-footer border-top-0 pt-0 pe-4 pb-4">
+                                            <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal" style="border-radius: 8px;">İptal</button>
+                                            <button type="submit" form="editForm_@x.Id" class="btn btn-success" style="border-radius: 8px;">Güncelle</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1) YENİ DENEYİM EKLE MODALI (POPUP FORM)   -->
+    <!-- ========================================== -->
+    <div class="modal fade" id="addExperienceModal" tabindex="-1" aria-labelledby="addExperienceModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content custom-modal">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title" id="addExperienceModalLabel" style="font-weight: 700; color: var(--text-primary);"><i class="bi bi-plus-circle me-2 text-primary"></i>Yeni Deneyim Ekle</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="addForm" method="post" action="/Admin/DeneyimEkle/">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Şirket / Firma Adı</label>
+                                <input type="text" name="CompanyName" class="form-control custom-input" placeholder="Örn: Microsoft" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Çalıştığınız Pozisyon</label>
+                                <input type="text" name="JobTitle" class="form-control custom-input" placeholder="Örn: Backend Developer" required>
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Konum / Şehir</label>
+                                <input type="text" name="Location" class="form-control custom-input" placeholder="Örn: İstanbul, Türkiye / Uzaktan" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Başlangıç Tarihi</label>
+                                <input type="text" name="StartYear" class="form-control custom-input" placeholder="Örn: 2020">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Bitiş Tarihi</label>
+                                <input type="text" name="EndYear" class="form-control custom-input" placeholder="Örn: 2023 (Devam ediyorsa boş bırakın)">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">İş Tanımı (Neler yaptınız?)</label>
+                                <textarea name="Description" class="form-control custom-input" rows="4" placeholder="Projedeki rolünüz, geliştirdiğiniz sistemler..."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-top-0 pt-0 pe-4 pb-4">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal" style="border-radius: 8px;">İptal</button>
+                    <button type="submit" form="addForm" class="btn" style="background-color: var(--accent-color); color: #fff; border-radius: 8px;">Kaydet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <style>
+        /* Tablo ve Buton Efektleri */
+        .btn-add-new {
+            transition: all 0.3s ease;
+        }
+
+            .btn-add-new:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 15px rgba(56, 189, 248, 0.4) !important;
+                background-color: var(--accent-hover) !important;
+            }
+
+        .custom-table tbody tr:hover {
+            background-color: rgba(255,255,255,0.03) !important;
+        }
+
+        .btn-action {
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-edit {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+            .btn-edit:hover {
+                background-color: #10b981;
+                color: white;
+                box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+            }
+
+        .btn-delete {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+            .btn-delete:hover {
+                background-color: #ef4444;
+                color: white;
+                box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+            }
+
+        /* Özel Modal Tasarımı */
+        .custom-modal {
+            background-color: var(--bg-color);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .custom-input {
+            background-color: rgba(0,0,0,0.15) !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            color: var(--text-primary) !important;
+            border-radius: 8px;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+
+            .custom-input:focus {
+                background-color: rgba(0,0,0,0.2) !important;
+                border-color: var(--accent-color) !important;
+                box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15) !important;
+                outline: none;
+            }
+
+            .custom-input::placeholder {
+                color: rgba(255,255,255,0.2);
+            }
+    </style>

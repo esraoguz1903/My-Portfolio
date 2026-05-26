@@ -1,0 +1,75 @@
+﻿@using My_Portfolio.Models.Classes
+@model List<Contact>
+@{
+    ViewBag.Title = "ContactPage";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<body class="contact-page">
+    <main class="main">
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact section">
+
+            <!-- Section Title -->
+            <div class="container section-title" data-aos="fade-up">
+                <h2>İletişim</h2>
+            </div><!-- End Section Title -->
+
+            <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="row g-4 g-lg-5">
+                    @Html.Action("ContactInfo", "Contact")
+
+                    <div class="col-lg-7">
+                        <div class="contact-form" data-aos="fade-up" data-aos-delay="300">
+                            <h3>İletişime Geç</h3>
+                            <form action="/Contact/ContactPage" method="post" class="row gy-4" data-aos="fade-up" data-aos-delay="200">
+                                <div class="row gy-4">
+
+                                    <div class="col-md-6">
+                                        <input type="text" name="FullName" class="form-control" placeholder="Adınız..." required="">
+                                    </div>
+
+                                    <div class="col-md-6 ">
+                                        <input type="email" class="form-control" name="Email" placeholder="E-Posta Adersiniz..." required="">
+                                    </div>
+
+                                    <div class="col-12">
+                                        <input type="text" class="form-control" name="Subject" placeholder="Konu..." required="">
+                                    </div>
+
+                                    <div class="col-12">
+                                        <textarea class="form-control" name="Message" rows="6" placeholder="Mesaj..." required=""></textarea>
+                                    </div>
+
+                                    <div class="col-12 text-center">
+                                        @if (TempData["SuccessMessage"] != null)
+                                        {
+                                            <div class="alert alert-success mb-3">
+                                                @TempData["SuccessMessage"]
+                                            </div>
+                                        }
+                                        <button type="submit" class="btn btn-primary">Mesaj Gönder</button>
+                                    </div>
+
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section><!-- /Contact Section -->
+
+    </main>
+</body>
+
+</html>
+

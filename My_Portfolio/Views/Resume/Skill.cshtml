@@ -1,0 +1,16 @@
+@using My_Portfolio.Models.Classes
+@model List<Skill>
+<!-- Professional Skills Section -->
+<div class="resume-item skills-animation" data-aos="fade-up">
+    <h3 class="resume-title">Yetenekler</h3>
+    <ul class="list-unstyled mt-3">
+    @foreach(var x in Model) {
+        <li class="d-flex align-items-center mb-3">
+            <div class="icon-box me-3 d-flex align-items-center justify-content-center" style="width: 35px; height: 35px; background-color: rgba(255,255,255,0.05); border-radius: 8px;">
+                <i class="@x.iconClass" style="color: var(--accent-color); font-size: 1.4rem;"></i>
+            </div>
+            <span style="font-size: 1.1rem; font-weight: 500; letter-spacing: 0.5px;">@x.SkillName</span>
+        </li>
+    }
+    </ul>
+</div><!-- End Professional Skills Section -->

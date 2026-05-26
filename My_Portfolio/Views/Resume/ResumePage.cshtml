@@ -1,0 +1,48 @@
+
+@{
+    ViewBag.Title = "Resume";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<main class="main">
+
+    <!-- Resume Section -->
+    <section id="resume" class="resume section">
+
+        <!-- Section Title -->
+        <div class="container section-title" data-aos="fade-up">
+            <h2>Özgeçmiş</h2>
+
+        </div><!-- End Section Title -->
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="row">
+                <div class="col-lg-6">
+                    @Html.Action("Education", "Resume")
+                    
+                    <!-- Sertifikalarım Section -->
+                    <div class="resume-item mt-4" data-aos="fade-up">
+                        <h3 class="resume-title">Sertifikalarım</h3>
+                        @Html.Action("Certificate", "Resume")
+                    </div>
+                    
+                    @Html.Action("Skill", "Resume")
+                </div>
+                <div class="col-lg-6">
+                    @Html.Action("Experience", "Resume")
+                </div>
+            </div>
+            
+
+
+        </div>
+
+    </section><!-- /Resume Section -->
+    <div class="text-center mt-4 mb-5">
+        <a href="~/ESRA_OGUZ_CV.pdf" download="ESRA_OGUZ_CV.pdf" class="btn btn-primary btn-lg" style="padding: 10px 30px; border-radius: 30px;">
+            Özgeçmişi İndir <i class="bi bi-download"></i>
+        </a>
+    </div>
+
+</main>

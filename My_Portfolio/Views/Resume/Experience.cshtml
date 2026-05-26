@@ -1,0 +1,20 @@
+﻿@using My_Portfolio.Models.Classes
+@model List<Experience>
+    <!-- Experience Section -->
+    <div class="resume-item" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="resume-title">Deneyim</h3>
+        @foreach(var x in Model)
+        {
+        <div class="resume-content">
+            <article class="experience-item">
+                <h4>@x.JobTitle</h4>
+                <h5>@x.StartYear - @(string.IsNullOrEmpty(x.EndYear.ToString()) ? "Devam ediyor" : x.EndYear.ToString())</h5>
+                <p class="company"><em>@x.CompanyName</em></p>
+                <ul>
+                    <li>@x.Description</li>
+                </ul>
+            </article>
+
+        </div>
+        }
+    </div><!-- End Experience Section -->

@@ -1,0 +1,240 @@
+
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<!-- Karşılama Alanı -->
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-3 border-bottom" style="border-color: rgba(255,255,255,0.05) !important;">
+    <div class="mb-3 mb-md-0">
+        <h2 style="font-weight: 700; color: var(--text-primary); margin-bottom: 5px;">Hoş Geldin, Esra! 👋</h2>
+        <p style="color: var(--text-secondary); margin: 0; font-size: 15px;">Portfolyonun genel durumunu ve site istatistiklerini buradan takip edebilirsin.</p>
+    </div>
+</div>
+
+<!-- İstatistik Kartları (Stat Cards) -->
+<div class="row g-4 mb-5">
+    
+    <!-- Projeler Kartı -->
+    <div class="col-xl-3 col-sm-6">
+        <div class="card h-100 dashboard-card" style="background-color: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 15px;">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 style="color: var(--text-secondary); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Projelerim</h6>
+                        <h3 style="font-size: 36px; font-weight: 800; color: var(--text-primary); margin: 5px 0 0 0;">18</h3>
+                    </div>
+                    <div style="width: 55px; height: 55px; background-color: rgba(56, 189, 248, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-briefcase" style="font-size: 26px; color: var(--accent-color);"></i>
+                    </div>
+                </div>
+                <div class="mt-3" style="font-size: 13px; color: var(--text-secondary);">
+                    <span class="text-success" style="font-weight: 600;"><i class="bi bi-arrow-up-right"></i> +2</span> bu ay eklendi
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hizmetler Kartı -->
+    <div class="col-xl-3 col-sm-6">
+        <div class="card h-100 dashboard-card" style="background-color: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 15px;">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 style="color: var(--text-secondary); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Aktif Hizmetler</h6>
+                        <h3 style="font-size: 36px; font-weight: 800; color: var(--text-primary); margin: 5px 0 0 0;">6</h3>
+                    </div>
+                    <div style="width: 55px; height: 55px; background-color: rgba(16, 185, 129, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-layers" style="font-size: 26px; color: #10b981;"></i>
+                    </div>
+                </div>
+                <div class="mt-3" style="font-size: 13px; color: var(--text-secondary);">
+                    Müşterilere sunulan hizmetler
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yetenekler Kartı -->
+    <div class="col-xl-3 col-sm-6">
+        <div class="card h-100 dashboard-card" style="background-color: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 15px;">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 style="color: var(--text-secondary); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Yetenekler</h6>
+                        <h3 style="font-size: 36px; font-weight: 800; color: var(--text-primary); margin: 5px 0 0 0;">24</h3>
+                    </div>
+                    <div style="width: 55px; height: 55px; background-color: rgba(245, 158, 11, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-lightning-charge" style="font-size: 26px; color: #f59e0b;"></i>
+                    </div>
+                </div>
+                <div class="mt-3" style="font-size: 13px; color: var(--text-secondary);">
+                    Kullanılan teknoloji ve araçlar
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mesajlar Kartı -->
+    <div class="col-xl-3 col-sm-6">
+        <div class="card h-100 dashboard-card" style="background-color: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 15px;">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 style="color: var(--text-secondary); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Okunmamış Mesaj</h6>
+                        <h3 style="font-size: 36px; font-weight: 800; color: var(--text-primary); margin: 5px 0 0 0;">4</h3>
+                    </div>
+                    <div style="width: 55px; height: 55px; background-color: rgba(239, 68, 68, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-envelope-paper" style="font-size: 26px; color: #ef4444;"></i>
+                    </div>
+                </div>
+                <div class="mt-3" style="font-size: 13px; color: var(--text-secondary);">
+                    <span class="text-danger" style="font-weight: 600;"><i class="bi bi-exclamation-circle"></i> Hemen Yanıtla</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alt Kısım: Hızlı Kısayollar ve Son Mesajlar -->
+<div class="row g-4">
+    
+    <!-- Hızlı İşlemler -->
+    <div class="col-lg-5">
+        <div class="card h-100" style="background-color: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 15px;">
+            <div class="card-header" style="background-color: transparent; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 20px;">
+                <h5 style="margin: 0; font-weight: 600; color: var(--text-primary);"><i class="bi bi-lightning-fill text-warning me-2"></i> Hızlı İşlemler</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="d-grid gap-3">
+                    <a href="#" class="btn btn-outline-light text-start p-3 d-flex align-items-center quick-action-btn" style="border-radius: 10px; border-color: rgba(255,255,255,0.1);">
+                        <div style="width: 40px; height: 40px; background-color: rgba(255,255,255,0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                            <i class="bi bi-file-earmark-person" style="font-size: 18px; color: var(--accent-color);"></i>
+                        </div>
+                        <div>
+                            <h6 style="margin: 0; font-weight: 600; color: var(--text-primary);">Özgeçmişi Güncelle</h6>
+                            <small style="color: var(--text-secondary);">Deneyim veya yetenek ekle</small>
+                        </div>
+                        <i class="bi bi-chevron-right ms-auto" style="color: var(--text-secondary);"></i>
+                    </a>
+
+                    <a href="#" class="btn btn-outline-light text-start p-3 d-flex align-items-center quick-action-btn" style="border-radius: 10px; border-color: rgba(255,255,255,0.1);">
+                        <div style="width: 40px; height: 40px; background-color: rgba(255,255,255,0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                            <i class="bi bi-journal-check" style="font-size: 18px; color: #10b981;"></i>
+                        </div>
+                        <div>
+                            <h6 style="margin: 0; font-weight: 600; color: var(--text-primary);">Sertifika Yükle</h6>
+                            <small style="color: var(--text-secondary);">Yeni bir sertifika ekle</small>
+                        </div>
+                        <i class="bi bi-chevron-right ms-auto" style="color: var(--text-secondary);"></i>
+                    </a>
+                    
+                    <a href="#" class="btn btn-outline-light text-start p-3 d-flex align-items-center quick-action-btn" style="border-radius: 10px; border-color: rgba(255,255,255,0.1);">
+                        <div style="width: 40px; height: 40px; background-color: rgba(255,255,255,0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                            <i class="bi bi-gear" style="font-size: 18px; color: #f59e0b;"></i>
+                        </div>
+                        <div>
+                            <h6 style="margin: 0; font-weight: 600; color: var(--text-primary);">Genel Ayarlar</h6>
+                            <small style="color: var(--text-secondary);">Hakkımda ve İletişim bilgilerini düzenle</small>
+                        </div>
+                        <i class="bi bi-chevron-right ms-auto" style="color: var(--text-secondary);"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Son Mesajlar Tablosu -->
+    <div class="col-lg-7">
+        <div class="card h-100" style="background-color: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 15px;">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background-color: transparent; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 20px;">
+                <h5 style="margin: 0; font-weight: 600; color: var(--text-primary);"><i class="bi bi-inbox me-2" style="color: var(--accent-color);"></i> Son Gelen Mesajlar</h5>
+                <a href="#" style="color: var(--accent-color); text-decoration: none; font-size: 14px; font-weight: 500;">Tümünü Gör</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-borderless table-hover mb-0" style="color: var(--text-primary);">
+                        <thead style="background-color: rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <tr>
+                                <th style="color: var(--text-secondary); font-weight: 500; padding: 15px 20px;">Gönderen</th>
+                                <th style="color: var(--text-secondary); font-weight: 500; padding: 15px 20px;">Konu</th>
+                                <th style="color: var(--text-secondary); font-weight: 500; padding: 15px 20px;">Tarih</th>
+                                <th style="color: var(--text-secondary); font-weight: 500; padding: 15px 20px;">Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Veritabanından çekilecek statik örnekler -->
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                <td style="padding: 15px 20px;">
+                                    <div class="d-flex align-items-center">
+                                        <div style="width: 35px; height: 35px; background-color: rgba(56, 189, 248, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px; color: var(--accent-color); font-weight: bold;">A</div>
+                                        <span>Ahmet Yılmaz</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 15px 20px; vertical-align: middle;">Web Tasarım İşi Hakkında</td>
+                                <td style="padding: 15px 20px; vertical-align: middle; color: var(--text-secondary); font-size: 14px;">10 Dk Önce</td>
+                                <td style="padding: 15px 20px; vertical-align: middle;">
+                                    <span class="badge" style="background-color: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 6px 10px; border-radius: 6px;">Okunmadı</span>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                <td style="padding: 15px 20px;">
+                                    <div class="d-flex align-items-center">
+                                        <div style="width: 35px; height: 35px; background-color: rgba(16, 185, 129, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px; color: #10b981; font-weight: bold;">M</div>
+                                        <span>Mehmet Kaya</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 15px 20px; vertical-align: middle;">Freelance Mobil Uygulama</td>
+                                <td style="padding: 15px 20px; vertical-align: middle; color: var(--text-secondary); font-size: 14px;">Dün 14:30</td>
+                                <td style="padding: 15px 20px; vertical-align: middle;">
+                                    <span class="badge" style="background-color: rgba(16, 185, 129, 0.1); color: #10b981; padding: 6px 10px; border-radius: 6px;">Okundu</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 15px 20px;">
+                                    <div class="d-flex align-items-center">
+                                        <div style="width: 35px; height: 35px; background-color: rgba(245, 158, 11, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px; color: #f59e0b; font-weight: bold;">A</div>
+                                        <span>Ayşe Demir</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 15px 20px; vertical-align: middle;">Teşekkür Mesajı</td>
+                                <td style="padding: 15px 20px; vertical-align: middle; color: var(--text-secondary); font-size: 14px;">22 Mayıs</td>
+                                <td style="padding: 15px 20px; vertical-align: middle;">
+                                    <span class="badge" style="background-color: rgba(16, 185, 129, 0.1); color: #10b981; padding: 6px 10px; border-radius: 6px;">Okundu</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Dashboard'a özel ek hover efektleri */
+    .dashboard-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+        border-color: rgba(255,255,255,0.1) !important;
+    }
+    
+    .quick-action-btn {
+        transition: all 0.3s ease;
+        background-color: transparent;
+    }
+    .quick-action-btn:hover {
+        background-color: rgba(255,255,255,0.05) !important;
+        border-color: rgba(255,255,255,0.2) !important;
+        transform: translateX(5px);
+    }
+    
+    .table-hover tbody tr:hover {
+        background-color: rgba(255,255,255,0.03) !important;
+        color: inherit !important;
+    }
+</style>

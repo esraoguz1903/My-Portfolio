@@ -1,0 +1,76 @@
+@using My_Portfolio.Models.Classes;
+@model List<PortfolioDetail>
+@{
+    ViewBag.Title = "PortfolioDetails";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<main class="main">
+   
+        <!-- Portfolio Details Section -->
+        <section id="portfolio-details" class="portfolio-details section mt-4">
+
+            <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="row gy-5">
+                    @foreach (var x in Model)
+                    {
+                        <div class="col-lg-8">
+                            <!-- Resim Slider Alanı -->
+                            @Html.Action("PortflioImage", "Portfolio", new { id = x.PortfolioId })
+                            <!-- Bu kısımda ilgili projeye ait resimleri göstermek için bir partial view çağırıyoruz.
+                                PortflioImage action'ı, PortfolioController içinde tanımlanmalı ve id parametresi alarak o projeye ait resimleri döndürmelidir. -->
+                            <!-- Proje Açıklaması -->
+                            <div class="portfolio-description" data-aos="fade-up" data-aos-delay="200">
+                                <h2 style="font-size: 26px; font-weight: 700; margin-bottom: 20px;">Projenin Amacı ve Detayları</h2>
+                                
+                                <p style="text-align: justify; line-height: 1.8; color: rgba(255,255,255,0.8);">
+                                    @x.DetailedDescription
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <!-- Proje Bilgi Kartı -->
+                            <div class="portfolio-info sticky-top" data-aos="fade-up" data-aos-delay="300" style="top: 100px; padding: 35px; background-color: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                                <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1);">Proje Bilgileri</h3>
+                                <ul class="list-unstyled" style="line-height: 3;">
+                                    <li class="d-flex justify-content-between border-bottom border-secondary border-opacity-25 pb-2 mb-2">
+                                        <strong style="color: var(--accent-color); font-weight: 600;"><i class="bi bi-tags me-2"></i> Kategori</strong>
+                                        <span class="text-end">@x.Portfolio.ProjectType.TypeName</span>
+                                    </li>
+                                    <li class="d-flex justify-content-between border-bottom border-secondary border-opacity-25 pb-2 mb-2">
+                                        <strong style="color: var(--accent-color); font-weight: 600;"><i class="bi bi-person me-2"></i> Müşteri</strong>
+                                        <span class="text-end">@x.ClientName</span>
+                                    </li>
+                                    <li class="d-flex justify-content-between border-bottom border-secondary border-opacity-25 pb-2 mb-2">
+                                        <strong style="color: var(--accent-color); font-weight: 600;"><i class="bi bi-calendar me-2"></i> Tarih</strong>
+                                        <span class="text-end">@x.ProjectDate</span>
+                                    </li>
+                                    <li class="d-flex justify-content-between pb-2 mb-2">
+                                        <strong style="color: var(--accent-color); font-weight: 600;"><i class="bi bi-laptop me-2"></i> Teknoloji</strong>
+                                        <span class="text-end">@x.Portfolio.ProgrammingLang</span>
+                                    </li>
+                                </ul>
+
+                                <div class="d-grid gap-3 mt-4">
+                                    <!-- GitHub Butonu -->
+                                    <a href="@x.Portfolio.GithubUrl" target="_blank" class="btn btn-outline-light d-flex align-items-center justify-content-center" style="border-radius: 8px; padding: 12px;">
+                                        <i class="bi bi-github me-2" style="font-size: 1.2rem;"></i> Kaynak Kodlar (GitHub)
+                                    </a>
+                                    <!-- Canlı URL Butonu -->
+                                    <a href="#" target="_blank" class="btn btn-primary d-flex align-items-center justify-content-center" style="border-radius: 8px; padding: 12px;">
+                                        <i class="bi bi-box-arrow-up-right me-2" style="font-size: 1.2rem;"></i> Canlı Önizleme
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+            </div>
+
+        </section><!-- /Portfolio Details Section -->
+    
+
+</main>

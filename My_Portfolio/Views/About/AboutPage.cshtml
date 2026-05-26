@@ -1,0 +1,72 @@
+@using My_Portfolio.Models.Classes;
+@model List<About>
+@{
+    ViewBag.Title = "AboutPage";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+
+<body class="about-page">
+
+    <main class="main">
+
+        <!-- About Section -->
+        <section id="about" class="about section">
+
+            <!-- Section Title -->
+            <div class="container section-title" data-aos="fade-up">
+                <h2>Hakkımda</h2>
+            </div><!-- End Section Title -->
+
+            <div class="container" data-aos="fade-up" data-aos-delay="100">
+                @foreach (var x in Model)
+                {
+                    <div class="row gy-4">
+                        <div class="col-lg-4" data-aos="fade-right" data-aos-delay="150">
+                            <img src="@x.PhotoUrl" class="img-fluid w-100" style="border-radius: 5px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" alt="Profile Photo">
+                        </div>
+                        <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left" data-aos-delay="250">
+                            <h3 class="mb-4 fw-bold">Full Stack Geliştirici</h3>
+
+                            <div class="row mb-4">
+                                <div class="col-lg-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3"><i class="bi bi-chevron-right" style="color: var(--accent-color);"></i> <strong>Doğum Tarihi:</strong> <span>@x.DateOfBirth</span></li>
+                                        <li class="mb-3"><i class="bi bi-chevron-right" style="color: var(--accent-color);"></i> <strong>Telefon:</strong> <span>@x.Phone</span></li>
+                                        <li class="mb-3"><i class="bi bi-chevron-right" style="color: var(--accent-color);"></i> <strong>E-Posta:</strong> <span>@x.Email</span></li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3"><i class="bi bi-chevron-right" style="color: var(--accent-color);"></i> <strong>Derece:</strong> <span>@x.Degree</span></li>
+                                        <li class="mb-3"><i class="bi bi-chevron-right" style="color: var(--accent-color);"></i> <strong>Şehir:</strong> <span>@x.City</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <p class="mb-4" style="line-height: 1.8;">
+                                @x.Description
+                            </p>
+
+                            <div class="cta-group mt-4">
+                                <a href="/Portfolio/PortfolioPage" class="btn btn-primary">
+                                    Çalışmalarımı İncele <i class="bi bi-arrow-up-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section><!-- /About Section -->
+
+        @Html.Action("Comment", "About")
+
+    </main>
+
+</body>
+
+</html>
+

@@ -1,0 +1,63 @@
+﻿@using My_Portfolio.Models.Classes
+@model List<Home>
+@{
+    ViewBag.Title = "Home";
+    ViewBag.BodyClass = "index-page";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<main class="main">
+
+    <!-- Hero Section -->
+
+    <section id="hero" class="hero section">
+        @foreach (var x in Model)
+        {
+            <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="row gy-4 align-items-center">
+                    <div class="col-lg-6 order-2 order-lg-1">
+                        <div class="hero-content">
+                            <h1 data-aos="fade-up" data-aos-delay="200">Merhaba, Ben <span class="highlight">@x.Title</span></h1>
+                            <h2 data-aos="fade-up" data-aos-delay="300">Creative <span class="typed" data-typed-items="Software Engineer, Web Developer, Mobile Developer, Desktop App Developer"></span></h2>
+                            <div class="hero-actions" data-aos="fade-up" data-aos-delay="500">
+                                <a href="/Portfolio/PortfolioPage" class="btn btn-primary">Çalışmalarımı İncele</a>
+                                <a href="/Contact/ContactPage" class="btn btn-outline">İletişime geç</a>
+                            </div>
+                            <div class="social-links" data-aos="fade-up" data-aos-delay="600">
+                                <a href="https://www.linkedin.com/in/esraogz/"><i class="bi bi-linkedin"></i></a>
+                                <a href="https://github.com/esraoguz1903"><i class="bi bi-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 order-1 order-lg-2">
+                        <div class="hero-image" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="image-wrapper">
+                                <img src="@x.PhotoUrl" alt="Sarah Mitchell" class="img-fluid">
+                                <div class="floating-elements">
+                                    <div class="floating-card design" data-aos="fade-left" data-aos-delay="700">
+                                        <i class="bi bi-palette"></i>
+                                        <span>Dizayn</span>
+                                    </div>
+                                    <div class="floating-card code" data-aos="fade-right" data-aos-delay="800">
+                                        <i class="bi bi-code-slash"></i>
+                                        <span>Kod</span>
+                                    </div>
+                                    <div class="floating-card creativity" data-aos="fade-up" data-aos-delay="900">
+                                        <i class="bi bi-lightbulb"></i>
+                                        <span>Fikirler</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        }
+    </section><!-- /Hero Section -->
+
+
+
+</main>
+

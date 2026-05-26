@@ -1,0 +1,142 @@
+@using My_Portfolio.Models.Classes
+@model List<Contact>
+@{
+    ViewBag.Title = "Gelen Mesajlar";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Sayfa Başlığı ve İstatistikler -->
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-3 border-bottom" style="border-color: rgba(255,255,255,0.05) !important;">
+    <div class="mb-3 mb-md-0">
+        <h2 style="font-weight: 700; color: var(--text-primary); margin-bottom: 5px;">Gelen Mesajlar</h2>
+        <p style="color: var(--text-secondary); margin: 0; font-size: 15px;">Sitenizdeki iletişim formundan gönderilen tüm mesajları buradan okuyabilir ve yönetebilirsiniz.</p>
+    </div>
+    <div class="d-flex gap-3">
+        <div class="d-flex align-items-center" style="background-color: rgba(56, 189, 248, 0.1); padding: 8px 15px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.2);">
+            <i class="bi bi-envelope-check text-info me-2" style="font-size: 20px;"></i>
+            <div>
+                <span style="display: block; font-size: 12px; color: var(--text-secondary); line-height: 1;">Toplam</span>
+                <strong style="color: var(--text-primary); font-size: 16px;">@Model.Count Mesaj</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mesaj Listesi Tablosu -->
+<div class="card border-0" style="background-color: rgba(255,255,255,0.02); border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table custom-table table-hover mb-0" style="color: var(--text-primary); border-collapse: separate; border-spacing: 0;">
+                <thead style="background-color: rgba(255,255,255,0.03);">
+                    <tr>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); border-top-left-radius: 15px; width: 60px;">Durum</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05);">Gönderen</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05);">Konu / Mesaj Özeti</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: center;">Tarih</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: right; border-top-right-radius: 15px;">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach(var x in Model.OrderByDescending(m => m.SentDate))
+                    {
+                        <tr style="transition: all 0.3s ease;">
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02); text-align: center;">
+                                <div style="width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.2); border-radius: 50%; display: inline-block;" title="Mesaj"></div>
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                <h6 style="margin: 0; font-weight: 500; font-size: 15px; color: var(--text-secondary);">@x.FullName</h6>
+                                <small style="color: var(--text-secondary); opacity: 0.7;">@x.Email</small>
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                <span style="font-weight: 500; color: var(--text-secondary); display: block; margin-bottom: 3px;">@x.Subject</span>
+                                <span style="color: var(--text-secondary); font-size: 13px; opacity: 0.7; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;">@x.Message</span>
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02); text-align: center;">
+                                <span style="font-size: 13px; color: var(--text-secondary);">@x.SentDate.ToString("dd MMM yyyy, HH:mm")</span>
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02); text-align: right;">
+                                <button type="button" class="btn btn-sm btn-action btn-read me-2" data-bs-toggle="modal" data-bs-target="#readMessageModal_@x.Id" title="Mesajı Oku">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <a href="/Admin/MesajSil/@x.Id" class="btn btn-sm btn-action btn-delete" title="Sil" onclick="return confirm('Bu mesajı tamamen silmek istediğinize emin misiniz?');">
+                                    <i class="bi bi-trash3"></i>
+                                </a>
+                            </td>
+                        </tr>
+
+                        <!-- MESAJ OKUMA MODALI (Döngü içi) -->
+                        <div class="modal fade" id="readMessageModal_@x.Id" tabindex="-1" aria-labelledby="readMessageModalLabel_@x.Id" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered modal-lg">
+                                <div class="modal-content custom-modal">
+                                    <div class="modal-header border-bottom-0 pb-0">
+                                        <h5 class="modal-title" id="readMessageModalLabel_@x.Id" style="font-weight: 700; color: var(--text-primary);"><i class="bi bi-chat-left-text me-2 text-info"></i>Mesaj Detayı</h5>
+                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body p-4">
+                                        
+                                        <!-- Gönderen Bilgisi Kartı -->
+                                        <div class="d-flex align-items-center mb-4 p-3" style="background-color: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                                            <div style="width: 50px; height: 50px; background-color: var(--accent-color); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; margin-right: 15px;">
+                                                @(string.IsNullOrEmpty(x.FullName) ? "U" : x.FullName.Substring(0, 1).ToUpper())
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h6 style="margin: 0; font-weight: 700; font-size: 16px; color: var(--text-primary);">@x.FullName</h6>
+                                                <a href="mailto:@x.Email" style="color: var(--accent-color); font-size: 14px; text-decoration: none;">@x.Email</a>
+                                            </div>
+                                            <div class="text-end">
+                                                <span style="display: block; font-size: 12px; color: var(--text-secondary);">Tarih</span>
+                                                <span style="font-weight: 600; font-size: 14px; color: var(--text-primary);">@x.SentDate.ToString("dd MMMM yyyy, HH:mm")</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Mesaj İçeriği -->
+                                        <div class="mb-4">
+                                            <h6 style="color: var(--text-secondary); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Konu</h6>
+                                            <div style="background-color: rgba(0,0,0,0.15); padding: 12px 15px; border-radius: 8px; border-left: 4px solid var(--accent-color); font-weight: 600; color: var(--text-primary);">
+                                                @x.Subject
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <h6 style="color: var(--text-secondary); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Mesaj</h6>
+                                            <div style="background-color: rgba(0,0,0,0.15); padding: 20px; border-radius: 8px; color: var(--text-primary); line-height: 1.7; font-size: 15px; border: 1px solid rgba(255,255,255,0.05); min-height: 150px; white-space: pre-wrap;">
+                                                @x.Message
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="modal-footer border-top-0 pt-0 pe-4 pb-4 justify-content-between">
+                                        <a href="/Admin/MesajSil/@x.Id" class="btn btn-outline-danger" style="border-radius: 8px;" onclick="return confirm('Bu mesajı silmek istediğinize emin misiniz?');"><i class="bi bi-trash3 me-2"></i>Mesajı Sil</a>
+                                        <div>
+                                            <button type="button" class="btn btn-outline-light me-2" data-bs-dismiss="modal" style="border-radius: 8px;">Kapat</button>
+                                            <a href="mailto:@x.Email" class="btn" style="background-color: var(--accent-color); color: #fff; border-radius: 8px;"><i class="bi bi-reply me-2"></i>Yanıtla (Mail)</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </tbody>
+
+<style>
+    /* Tablo ve Buton Efektleri */
+    .custom-table tbody tr:hover { background-color: rgba(255,255,255,0.03) !important; }
+    
+    .btn-action { width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; transition: all 0.2s ease; }
+    
+    /* Mavi Oku Butonu */
+    .btn-read { background-color: rgba(56, 189, 248, 0.1); color: var(--accent-color); border: 1px solid rgba(56, 189, 248, 0.2); }
+    .btn-read:hover { background-color: var(--accent-color); color: white; box-shadow: 0 4px 10px rgba(56, 189, 248, 0.3); }
+    
+    /* Kırmızı Sil Butonu */
+    .btn-delete { background-color: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+    .btn-delete:hover { background-color: #ef4444; color: white; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3); }
+
+    /* Özel Modal Tasarımı */
+    .custom-modal {
+        background-color: var(--bg-color);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+</style>

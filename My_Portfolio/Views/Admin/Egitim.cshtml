@@ -1,0 +1,261 @@
+@using My_Portfolio.Models.Classes
+@model List<Education>
+@{
+    ViewBag.Title = "Eğitim Geçmişi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Sayfa Başlığı ve Aksiyon Butonu -->
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-3 border-bottom" style="border-color: rgba(255,255,255,0.05) !important;">
+    <div class="mb-3 mb-md-0">
+        <h2 style="font-weight: 700; color: var(--text-primary); margin-bottom: 5px;">Eğitim Geçmişim</h2>
+        <p style="color: var(--text-secondary); margin: 0; font-size: 15px;">Özgeçmişinizde (CV) görünecek eğitim bilgilerinizi buradan yönetebilirsiniz.</p>
+    </div>
+    <div>
+        <button type="button" class="btn btn-add-new" data-bs-toggle="modal" data-bs-target="#addEducationModal" style="background-color: var(--accent-color); color: #fff; border: none; font-weight: 600; padding: 10px 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(56, 189, 248, 0.3);">
+            <i class="bi bi-plus-circle me-2"></i> Yeni Eğitim Ekle
+        </button>
+    </div>
+</div>
+
+<!-- Eğitim Listesi Tablosu -->
+<div class="card border-0" style="background-color: rgba(255,255,255,0.02); border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table custom-table table-hover mb-0" style="color: var(--text-primary); border-collapse: separate; border-spacing: 0;">
+                <thead style="background-color: rgba(255,255,255,0.03);">
+                    <tr>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); border-top-left-radius: 15px;">Eğitim Dönemi</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05);">Okul / Kurum</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05);">Bölüm / Derece</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: center;">Ortalama (GPA)</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: right; border-top-right-radius: 15px;">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var x in Model)
+                    {
+                        <tr style="transition: all 0.3s ease;">
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                <span class="badge custom-badge" style="background-color: rgba(56, 189, 248, 0.1); color: var(--accent-color); padding: 8px 12px; font-size: 13px; font-weight: 600; border: 1px solid rgba(56, 189, 248, 0.2);">
+                                    @x.StartYear-@x.EndYear
+                                </span>
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-box me-3" style="width: 40px; height: 40px; background-color: rgba(255,255,255,0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-primary);">
+                                        <i class="bi bi-bank" style="font-size: 18px;"></i>
+                                    </div>
+                                    <div>
+                                        <h6 style="margin: 0; font-weight: 600; font-size: 15px;">@x.SchoolName</h6>
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                <span style="font-weight: 500;">@x.Department</span>
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02); text-align: center;">
+                                <span class="badge" style="background-color: rgba(16, 185, 129, 0.1); color: #10b981; padding: 6px 10px; font-size: 13px; border: 1px solid rgba(16, 185, 129, 0.2);">
+                                    <i class="bi bi-star-fill me-1" style="font-size: 11px;"></i> @x.Gpa
+                                </span>
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02); text-align: right; white-space: nowrap;">
+                                <button type="button" class="btn btn-sm btn-action btn-edit me-2" data-bs-toggle="modal" data-bs-target="#editEducationModal_@x.Id" title="Düzenle">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <a href="/Admin/EgitimSil/@x.Id" class="btn btn-sm btn-action btn-delete" title="Sil" onclick="return confirm('Bu eğitimi silmek istediğinize emin misiniz?');">
+                                    <i class="bi bi-trash3"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <!-- ========================================== -->
+                        <!-- 2) EĞİTİM GÜNCELLE MODALI (POPUP FORM)     -->
+                        <!-- ========================================== -->
+                        <div class="modal fade" id="editEducationModal_@x.Id" tabindex="-1" aria-labelledby="editEducationModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered modal-lg">
+                                <div class="modal-content custom-modal">
+                                    <div class="modal-header border-bottom-0 pb-0">
+                                        <h5 class="modal-title" id="editEducationModalLabel" style="font-weight: 700; color: var(--text-primary);"><i class="bi bi-pencil-square me-2 text-success"></i>Eğitim Güncelle</h5>
+                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body p-4">
+                                        <form id="editForm_@x.Id" method="post" action="/Admin/EgitimGuncelle/">
+                                            <input type="hidden" name="Id" value="@x.Id" />
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Okul / Kurum Adı</label>
+                                                    <input type="text" name="SchoolName" class="form-control custom-input" value="@x.SchoolName" required>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Bölüm / Derece</label>
+                                                    <input type="text" name="Department" class="form-control custom-input" value="@x.Department" required>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Başlangıç Yılı</label>
+                                                    <input type="text" name="StartYear" class="form-control custom-input" value="@x.StartYear" required>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Bitiş Yılı</label>
+                                                    <input type="text" name="EndYear" class="form-control custom-input" value="@x.EndYear">
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Not Ortalaması (GPA)</label>
+                                                    <input type="text" name="Gpa" class="form-control custom-input" value="@x.Gpa">
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="modal-footer border-top-0 pt-0 pe-4 pb-4">
+                                        <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal" style="border-radius: 8px;">İptal</button>
+                                        <button type="submit" form="editForm_@x.Id" class="btn btn-success" style="border-radius: 8px;">Güncelle</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                </tbody>
+            </table>
+
+            <!-- Eğer veritabanında hiç kayıt yoksa görünecek boş state (Şu an gizli) -->
+            <div class="text-center p-5 d-none">
+                <i class="bi bi-mortarboard text-secondary" style="font-size: 48px; opacity: 0.5;"></i>
+                <h5 class="mt-3 mb-2" style="color: var(--text-primary); font-weight: 600;">Henüz Eğitim Eklenmemiş</h5>
+                <p style="color: var(--text-secondary); font-size: 14px;">Özgeçmişinizde sergilemek üzere eğitim bilgilerinizi hemen eklemeye başlayın.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- ========================================== -->
+<!-- 1) YENİ EĞİTİM EKLE MODALI (POPUP FORM)    -->
+<!-- ========================================== -->
+<div class="modal fade" id="addEducationModal" tabindex="-1" aria-labelledby="addEducationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content custom-modal">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title" id="addEducationModalLabel" style="font-weight: 700; color: var(--text-primary);"><i class="bi bi-plus-circle me-2 text-primary"></i>Yeni Eğitim Ekle</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="addForm" method="post" action="/Admin/EgitimEkle">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Okul / Kurum Adı</label>
+                            <input type="text" name="SchoolName" class="form-control custom-input" placeholder="Örn: X Üniversitesi" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Bölüm / Derece</label>
+                            <input type="text" name="Department" class="form-control custom-input" placeholder="Örn: Bilgisayar Mühendisliği" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Başlangıç Yılı</label>
+                            <input type="text" name="StartYear" class="form-control custom-input" placeholder="Örn: 2019" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Bitiş Yılı</label>
+                            <input type="text" name="EndYear" class="form-control custom-input" placeholder="Örn: 2023">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Not Ortalaması (GPA)</label>
+                            <input type="text" name="Gpa" class="form-control custom-input" placeholder="Örn: 3.50">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-top-0 pt-0 pe-4 pb-4">
+                <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal" style="border-radius: 8px;">İptal</button>
+                <button type="submit" form="addForm" class="btn" style="background-color: var(--accent-color); color: #fff; border-radius: 8px;">Kaydet</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    /* Yeni Ekle Butonu Hover Efekti */
+    .btn-add-new {
+        transition: all 0.3s ease;
+    }
+
+        .btn-add-new:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(56, 189, 248, 0.4) !important;
+            background-color: var(--accent-hover) !important;
+            color: white !important;
+        }
+
+    /* Tablo Hover Efekti */
+    .custom-table tbody tr:hover {
+        background-color: rgba(255,255,255,0.03) !important;
+    }
+
+    /* Aksiyon Butonları */
+    .btn-action {
+        width: 35px;
+        height: 35px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+
+    .btn-edit {
+        background-color: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+        .btn-edit:hover {
+            background-color: #10b981;
+            color: white;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+
+    .btn-delete {
+        background-color: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+        .btn-delete:hover {
+            background-color: #ef4444;
+            color: white;
+            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+        }
+
+    .custom-badge {
+        letter-spacing: 0.5px;
+    }
+
+    /* Özel Modal Tasarımı */
+    .custom-modal {
+        background-color: var(--bg-color);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .custom-input {
+        background-color: rgba(0,0,0,0.15) !important;
+        border: 1px solid rgba(255,255,255,0.1) !important;
+        color: var(--text-primary) !important;
+        border-radius: 8px;
+        padding: 10px 15px;
+        transition: all 0.3s ease;
+    }
+
+        .custom-input:focus {
+            background-color: rgba(0,0,0,0.2) !important;
+            border-color: var(--accent-color) !important;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15) !important;
+            outline: none;
+        }
+
+        .custom-input::placeholder {
+            color: rgba(255,255,255,0.2);
+        }
+</style>

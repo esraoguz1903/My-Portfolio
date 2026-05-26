@@ -1,0 +1,322 @@
+@using My_Portfolio.Models.Classes
+@model List<Portfolio>
+@{
+    ViewBag.Title = "Projeler";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<!-- Sayfa Başlığı ve Aksiyon Butonu -->
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-3 border-bottom" style="border-color: rgba(255,255,255,0.05) !important;">
+    <div class="mb-3 mb-md-0">
+        <h2 style="font-weight: 700; color: var(--text-primary); margin-bottom: 5px;">Projelerim (Portfolyo)</h2>
+        <p style="color: var(--text-secondary); margin: 0; font-size: 15px;">Portfolyonuzda sergilenen tüm projeleri buradan ekleyebilir ve düzenleyebilirsiniz.</p>
+    </div>
+    <div>
+        <button type="button" class="btn btn-add-new" data-bs-toggle="modal" data-bs-target="#addProjectModal" style="background-color: var(--accent-color); color: #fff; border: none; font-weight: 600; padding: 10px 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(56, 189, 248, 0.3);">
+            <i class="bi bi-plus-circle me-2"></i> Yeni Proje Ekle
+        </button>
+    </div>
+</div>
+
+<!-- Projeler Listesi Tablosu -->
+<div class="card border-0" style="background-color: rgba(255,255,255,0.02); border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table custom-table table-hover mb-0" style="color: var(--text-primary); border-collapse: separate; border-spacing: 0;">
+                <thead style="background-color: rgba(255,255,255,0.03);">
+                    <tr>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); border-top-left-radius: 15px; width: 100px;">Görsel</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05);">Proje Adı / Teknoloji</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05);">Kategori</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: center;">Bağlantılar</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: right; border-top-right-radius: 15px;">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <tbody>
+                    @foreach (var x in Model)
+                    {
+                        <tr style="transition: all 0.3s ease;">
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                @if(!string.IsNullOrEmpty(x.ImageUrl))
+                                {
+                                    <img src="@x.ImageUrl" alt="Project" style="width: 80px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+                                }
+                                else
+                                {
+                                    <div style="width: 80px; height: 60px; background-color: rgba(255,255,255,0.05); border-radius: 8px; border: 1px dashed rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--text-secondary);">
+                                        <i class="bi bi-image" style="font-size: 24px;"></i>
+                                    </div>
+                                }
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                <h6 style="margin: 0; font-weight: 600; font-size: 15px;">@x.ProjectName</h6>
+                                <small style="color: var(--accent-color); font-weight: 500;">@x.ProgrammingLang</small>
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                <span class="badge custom-badge" style="background-color: rgba(16, 185, 129, 0.1); color: #10b981; padding: 6px 10px; font-weight: 600; border: 1px solid rgba(16, 185, 129, 0.2);">
+                                    @(x.ProjectTypeId == 1 ? "Web Tasarım" : x.ProjectTypeId == 2 ? "Web Uygulaması" : "Mobil Uygulama")
+                                </span>
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02); text-align: center;">
+                                @if(!string.IsNullOrEmpty(x.GithubUrl))
+                                {
+                                    <a href="@x.GithubUrl" target="_blank" class="text-secondary me-2" title="Github Repo" style="font-size: 18px; transition: color 0.3s;"><i class="bi bi-github"></i></a>
+                                }
+                                else
+                                {
+                                    <span class="text-secondary opacity-50 me-2" title="Github Linki Yok" style="font-size: 18px;"><i class="bi bi-github"></i></span>
+                                }
+
+                                @if(!string.IsNullOrEmpty(x.LiveUrl))
+                                {
+                                    <a href="@x.LiveUrl" target="_blank" class="text-secondary" title="Canlı Demo" style="font-size: 18px; transition: color 0.3s;"><i class="bi bi-box-arrow-up-right"></i></a>
+                                }
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02); text-align: right;">
+                                <a href="#" class="btn btn-sm btn-action btn-detail me-2" title="Proje Detaylarını Yönet">
+                                    <i class="bi bi-images"></i>
+                                </a>
+                                <button type="button" class="btn btn-sm btn-action btn-edit me-2" data-bs-toggle="modal" data-bs-target="#editProjectModal_@x.Id" title="Düzenle">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <a href="/Admin/ProjeSil/@x.Id" class="btn btn-sm btn-action btn-delete" title="Sil" onclick="return confirm('Bu projeyi silmek istediğinize emin misiniz?');">
+                                    <i class="bi bi-trash3"></i>
+                                </a>
+                            </td>
+                        </tr>
+
+                        <!-- ========================================== -->
+                        <!-- 2) PROJE GÜNCELLE MODALI (POPUP FORM)      -->
+                        <!-- ========================================== -->
+                        <div class="modal fade" id="editProjectModal_@x.Id" tabindex="-1" aria-labelledby="editProjectModalLabel_@x.Id" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered modal-xl">
+                                <div class="modal-content custom-modal">
+                                    <div class="modal-header border-bottom-0 pb-0">
+                                        <h5 class="modal-title" id="editProjectModalLabel_@x.Id" style="font-weight: 700; color: var(--text-primary);"><i class="bi bi-pencil-square me-2 text-success"></i>Proje Güncelle</h5>
+                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body p-4">
+                                        <form id="editForm_@x.Id" method="post" action="/Admin/ProjeGuncelle">
+                                            <input type="hidden" name="Id" value="@x.Id" />
+                                            <div class="row g-4">
+                                                <div class="col-lg-6">
+                                                    <h6 style="color: var(--accent-color); font-weight: 600; margin-bottom: 15px; font-size: 14px; text-transform: uppercase;">Temel Bilgiler</h6>
+                                                    
+                                                    <div class="mb-3">
+                                                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Proje Adı</label>
+                                                        <input type="text" name="ProjectName" class="form-control custom-input" value="@x.ProjectName" required>
+                                                    </div>
+                                                    
+                                                    <div class="row g-3 mb-3">
+                                                        <div class="col-md-6">
+                                                            <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Kategori</label>
+                                                            <select name="ProjectTypeId" class="form-select custom-input custom-select" required>
+                                                                <option value="1" @(x.ProjectTypeId == 1 ? "selected" : "")>Web Tasarım</option>
+                                                                <option value="2" @(x.ProjectTypeId == 2 ? "selected" : "")>Web Uygulaması</option>
+                                                                <option value="3" @(x.ProjectTypeId == 3 ? "selected" : "")>Mobil Uygulama</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Teknoloji / Dil</label>
+                                                            <input type="text" name="ProgrammingLang" class="form-control custom-input" value="@x.ProgrammingLang" required>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Kapak Görseli URL</label>
+                                                        <input type="url" name="ImageUrl" class="form-control custom-input" value="@x.ImageUrl">
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-lg-6">
+                                                    <h6 style="color: var(--accent-color); font-weight: 600; margin-bottom: 15px; font-size: 14px; text-transform: uppercase;">Açıklama ve Linkler</h6>
+
+                                                    <div class="mb-3">
+                                                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Proje Özeti (Açıklama)</label>
+                                                        <textarea name="Description" class="form-control custom-input" rows="4" required>@x.Description</textarea>
+                                                    </div>
+
+                                                    <div class="row g-3">
+                                                        <div class="col-md-6">
+                                                            <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Github / Repo Linki</label>
+                                                            <div class="input-group custom-input-group">
+                                                                <span class="input-group-text bg-transparent border-0" style="color: var(--text-secondary);"><i class="bi bi-github"></i></span>
+                                                                <input type="url" name="GithubUrl" class="form-control custom-input border-start-0 ps-0" value="@x.GithubUrl">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Canlı Demo Linki</label>
+                                                            <div class="input-group custom-input-group">
+                                                                <span class="input-group-text bg-transparent border-0" style="color: var(--text-secondary);"><i class="bi bi-globe"></i></span>
+                                                                <input type="url" name="LiveUrl" class="form-control custom-input border-start-0 ps-0" value="@x.LiveUrl">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="modal-footer border-top-0 pt-0 pe-4 pb-4">
+                                        <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal" style="border-radius: 8px;">İptal</button>
+                                        <button type="submit" form="editForm_@x.Id" class="btn btn-success" style="border-radius: 8px;">Güncelle</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 1) YENİ PROJE EKLE MODALI (POPUP FORM)     -->
+<!-- ========================================== -->
+<div class="modal fade" id="addProjectModal" tabindex="-1" aria-labelledby="addProjectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content custom-modal">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title" id="addProjectModalLabel" style="font-weight: 700; color: var(--text-primary);"><i class="bi bi-plus-circle me-2 text-primary"></i>Yeni Proje Ekle</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="addForm" method="post" action="/Admin/ProjeEkle">
+                    <div class="row g-4">
+                        <!-- Sol Kolon: Temel Bilgiler -->
+                        <div class="col-lg-6">
+                            <h6 style="color: var(--accent-color); font-weight: 600; margin-bottom: 15px; font-size: 14px; text-transform: uppercase;">Temel Bilgiler</h6>
+                            
+                            <div class="mb-3">
+                                <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Proje Adı</label>
+                                <input type="text" name="ProjectName" class="form-control custom-input" placeholder="Örn: Portfolyo Yönetim Sistemi" required>
+                            </div>
+                            
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Kategori</label>
+                                    <select name="ProjectTypeId" class="form-select custom-input custom-select" required>
+                                        <option value="" selected disabled>Seçiniz...</option>
+                                        <option value="1">Web Tasarım</option>
+                                        <option value="2">Web Uygulaması</option>
+                                        <option value="3">Mobil Uygulama</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Teknoloji / Dil</label>
+                                    <input type="text" name="ProgrammingLang" class="form-control custom-input" placeholder="Örn: C#, MVC, MSSQL" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Kapak Görseli URL</label>
+                                <input type="url" name="ImageUrl" class="form-control custom-input" placeholder="https://resim-adresi.com/kapak.jpg">
+                            </div>
+                        </div>
+
+                        <!-- Sağ Kolon: Detaylar ve Linkler -->
+                        <div class="col-lg-6">
+                            <h6 style="color: var(--accent-color); font-weight: 600; margin-bottom: 15px; font-size: 14px; text-transform: uppercase;">Açıklama ve Linkler</h6>
+
+                            <div class="mb-3">
+                                <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Proje Özeti (Açıklama)</label>
+                                <textarea name="Description" class="form-control custom-input" rows="4" placeholder="Projenin amacını ve öne çıkan özelliklerini kısaca anlatın..."></textarea>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Github / Repo Linki</label>
+                                    <div class="input-group custom-input-group">
+                                        <span class="input-group-text bg-transparent border-0" style="color: var(--text-secondary);"><i class="bi bi-github"></i></span>
+                                        <input type="url" name="GithubUrl" class="form-control custom-input border-start-0 ps-0" placeholder="https://github.com/...">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Canlı Demo Linki</label>
+                                    <div class="input-group custom-input-group">
+                                        <span class="input-group-text bg-transparent border-0" style="color: var(--text-secondary);"><i class="bi bi-globe"></i></span>
+                                        <input type="url" name="LiveUrl" class="form-control custom-input border-start-0 ps-0" placeholder="https://...">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-top-0 pt-0 pe-4 pb-4">
+                <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal" style="border-radius: 8px;">İptal</button>
+                <button type="submit" form="addForm" class="btn" style="background-color: var(--accent-color); color: #fff; border-radius: 8px;">Projeyi Kaydet</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Tablo ve Buton Efektleri */
+    .btn-add-new { transition: all 0.3s ease; }
+    .btn-add-new:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(56, 189, 248, 0.4) !important; background-color: var(--accent-hover) !important; }
+    .custom-table tbody tr:hover { background-color: rgba(255,255,255,0.03) !important; }
+    
+    .btn-action { width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; transition: all 0.2s ease; }
+    .btn-edit { background-color: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+    .btn-edit:hover { background-color: #10b981; color: white; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3); }
+    .btn-delete { background-color: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+    .btn-delete:hover { background-color: #ef4444; color: white; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3); }
+    .btn-detail { background-color: rgba(56, 189, 248, 0.1); color: var(--accent-color); border: 1px solid rgba(56, 189, 248, 0.2); }
+    .btn-detail:hover { background-color: var(--accent-color); color: white; box-shadow: 0 4px 10px rgba(56, 189, 248, 0.3); }
+
+    /* Özel Modal Tasarımı */
+    .custom-modal {
+        background-color: var(--bg-color);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .custom-input {
+        background-color: rgba(0,0,0,0.15) !important;
+        border: 1px solid rgba(255,255,255,0.1) !important;
+        color: var(--text-primary) !important;
+        border-radius: 8px;
+        padding: 10px 15px;
+        transition: all 0.3s ease;
+    }
+    .custom-input:focus {
+        background-color: rgba(0,0,0,0.2) !important;
+        border-color: var(--accent-color) !important;
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15) !important;
+        outline: none;
+    }
+    .custom-input::placeholder { color: rgba(255,255,255,0.2); }
+
+    .custom-input-group {
+        background-color: rgba(0,0,0,0.15);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    .custom-input-group:focus-within {
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+    .custom-input-group .custom-input {
+        border: none !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+    }
+
+    /* Özel Select Dropdown Tasarımı */
+    .custom-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 16px 12px;
+    }
+    .custom-select option {
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+    }
+</style>

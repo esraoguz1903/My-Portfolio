@@ -1,0 +1,41 @@
+﻿@using My_Portfolio.Models.Classes
+@model List<ContactInfo>
+<div class="col-lg-5">
+    <div class="info-box" data-aos="fade-up" data-aos-delay="200">
+        <h3>İletişim Bilgileri</h3>
+        @foreach (var x in Model)
+        {
+            <div class="info-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="icon-box">
+                    <i class="bi bi-geo-alt"></i>
+                </div>
+                <div class="content">
+                    <h4>Konum</h4>
+                    <p>@x.Location</p>
+                </div>
+            </div>
+
+            <div class="info-item" data-aos="fade-up" data-aos-delay="400">
+                <div class="icon-box">
+                    <i class="bi bi-telephone"></i>
+                </div>
+                <div class="content">
+                    <h4>Telefon Numarası</h4>
+                    <p>@x.Phone</p>
+
+                </div>
+            </div>
+
+            <div class="info-item" data-aos="fade-up" data-aos-delay="500">
+                <div class="icon-box">
+                    <i class="bi bi-envelope"></i>
+                </div>
+                <div class="content">
+                    <h4>E-Posta</h4>
+                    <p>@x.Email</p>
+
+                </div>
+            </div>
+        }
+    </div>
+</div>

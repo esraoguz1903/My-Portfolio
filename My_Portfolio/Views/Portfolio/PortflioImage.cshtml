@@ -1,0 +1,38 @@
+@using My_Portfolio.Models.Classes;
+@model List<PortfolioDetailImages>
+
+<div class="portfolio-details-slider swiper init-swiper mb-5" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.2);">
+
+    <script type="application/json" class="swiper-config">
+        {
+          "loop": true,
+          "speed": 600,
+          "autoplay": {
+            "delay": 5000
+          },
+          "slidesPerView": "auto",
+          "pagination": {
+            "el": ".swiper-pagination",
+            "type": "bullets",
+            "clickable": true
+          },
+          "navigation": {
+            "nextEl": ".swiper-button-next",
+            "prevEl": ".swiper-button-prev"
+          }
+        }
+    </script>
+
+    <div class="swiper-wrapper align-items-center">
+
+        @foreach (var x in Model)
+        {
+            <div class="swiper-slide">
+                <img src="@x.ImageUrl" alt="" style="width: 100%; height: auto; max-height: 500px; object-fit: cover;">
+            </div>
+        }
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+</div>

@@ -1,0 +1,193 @@
+@using My_Portfolio.Models.Classes
+@model PortfolioDetail
+@{
+    ViewBag.Title = "ProjeDetay";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var images = ViewBag.Images as List<PortfolioDetailImages>;
+}
+
+
+<!-- Sayfa Başlığı ve Geri Dön Butonu -->
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-3 border-bottom" style="border-color: rgba(255,255,255,0.05) !important;">
+    <div class="mb-3 mb-md-0">
+        <h2 style="font-weight: 700; color: var(--text-primary); margin-bottom: 5px;">
+            <a href="/Admin/Projeler" class="text-secondary text-decoration-none me-2" title="Projeler Listesine Dön"><i class="bi bi-arrow-left-circle"></i></a>
+            Proje Detayları
+        </h2>
+        <p style="color: var(--text-secondary); margin: 0; font-size: 15px;">"E-Ticaret Platformu" adlı projenin ekstra açıklamalarını ve galeri görsellerini yönetin.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- SOL KOLON: Proje Detay Formu (1'e 1 İlişki) -->
+    <div class="col-xl-5">
+        <div class="card border-0 h-100" style="background-color: rgba(255,255,255,0.02); border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background-color: transparent; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 20px;">
+                <h5 style="margin: 0; font-weight: 600; color: var(--text-primary);"><i class="bi bi-card-text me-2 text-warning"></i>Genel Bilgiler</h5>
+                <button type="submit" form="projectDetailForm" class="btn btn-sm" style="background-color: var(--accent-color); color: #fff; border-radius: 6px; font-weight: 500;">Kaydet</button>
+            </div>
+            <div class="card-body p-4">
+                <form id="projectDetailForm" method="post" action="/Admin/ProjeDetayGuncelle">
+                    <input type="hidden" name="PortfolioId" value="@Model.PortfolioId" />
+                    <div class="mb-3">
+                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Müşteri / Kurum</label>
+                        <input type="text" name="ClientName" class="form-control custom-input" value="@Model.ClientName" placeholder="Örn: ABC A.Ş.">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Teslim Tarihi</label>
+                        <input type="date" name="ProjectDate" class="form-control custom-input" value="@Model.ProjectDate">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Geniş Açıklama (İçerik)</label>
+                        <textarea name="DetailedDescription" class="form-control custom-input" rows="8" placeholder="Projenin tüm detayları, yaşanan zorluklar, çözümler...">@Model.DetailedDescription</textarea>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAĞ KOLON: Proje Görselleri (1'e Çok İlişki) -->
+    <div class="col-xl-7">
+        <div class="card border-0 h-100" style="background-color: rgba(255,255,255,0.02); border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background-color: transparent; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 20px;">
+                <h5 style="margin: 0; font-weight: 600; color: var(--text-primary);"><i class="bi bi-images me-2 text-success"></i>Proje Galerisi</h5>
+                <!-- Buton Modal'ı tetikler -->
+                <button type="button" class="btn btn-sm btn-add-new" data-bs-toggle="modal" data-bs-target="#addImageModal" style="background-color: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 6px; font-weight: 600;">
+                    <i class="bi bi-plus-lg me-1"></i> Yeni Görsel
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table custom-table table-hover mb-0" style="color: var(--text-primary);">
+                        <thead style="background-color: rgba(255,255,255,0.03);">
+                            <tr>
+                                <th style="color: var(--text-secondary); font-weight: 600; font-size: 13px; padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.05);">Görsel</th>
+                                <th style="color: var(--text-secondary); font-weight: 600; font-size: 13px; padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.05);">Resim URL</th>
+                                <th style="color: var(--text-secondary); font-weight: 600; font-size: 13px; padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: right;">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if(images != null)
+                            {
+                                foreach (var img in images)
+                                {
+                                    <tr style="transition: all 0.3s ease;">
+                                        <td style="padding: 15px 20px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                            <img src="@img.ImageUrl" style="width: 100px; height: 60px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);">
+                                        </td>
+                                        <td style="padding: 15px 20px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                            <span style="color: var(--text-secondary); font-size: 13px; word-break: break-all;">@img.ImageUrl</span>
+                                        </td>
+                                        <td style="padding: 15px 20px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02); text-align: right;">
+                                            <button type="button" class="btn btn-sm btn-action btn-edit me-1" data-bs-toggle="modal" data-bs-target="#editImageModal_@img.Id" title="Düzenle">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                            <a href="/Admin/ProjeResimSil/@img.Id" class="btn btn-sm btn-action btn-delete" title="Sil" onclick="return confirm('Silmek istediğinize emin misiniz?');">
+                                                <i class="bi bi-trash3"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+
+                                    <!-- GÖRSEL GÜNCELLE MODALI (Döngü İçi) -->
+                                    <div class="modal fade" id="editImageModal_@img.Id" tabindex="-1" aria-labelledby="editImageModalLabel_@img.Id" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content custom-modal">
+                                                <div class="modal-header border-bottom-0 pb-0">
+                                                    <h5 class="modal-title" id="editImageModalLabel_@img.Id" style="font-weight: 700; color: var(--text-primary);"><i class="bi bi-pencil-square me-2 text-success"></i>Görseli Güncelle</h5>
+                                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body p-4">
+                                                    <form id="editImageForm_@img.Id" method="post" action="/Admin/ProjeResimGuncelle">
+                                                        <input type="hidden" name="Id" value="@img.Id" />
+                                                        <input type="hidden" name="PortfolioId" value="@Model.PortfolioId" />
+                                                        <div class="mb-3 text-center">
+                                                            <img src="@img.ImageUrl" style="width: 150px; height: 100px; object-fit: cover; border-radius: 8px; border: 2px solid rgba(255,255,255,0.1); margin-bottom: 15px;">
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Görsel Linki (URL)</label>
+                                                            <input type="url" name="ImageUrl" class="form-control custom-input" value="@img.ImageUrl" required>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                                <div class="modal-footer border-top-0 pt-0 pe-4 pb-4">
+                                                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal" style="border-radius: 8px;">İptal</button>
+                                                    <button type="submit" form="editImageForm_@img.Id" class="btn btn-success" style="border-radius: 8px;">Güncelle</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ========================================== -->
+<!-- 1) YENİ GÖRSEL EKLE MODALI (POPUP FORM)    -->
+<!-- ========================================== -->
+<div class="modal fade" id="addImageModal" tabindex="-1" aria-labelledby="addImageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title" id="addImageModalLabel" style="font-weight: 700; color: var(--text-primary);"><i class="bi bi-image me-2 text-primary"></i>Galeriye Görsel Ekle</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="addImageForm" method="post" action="/Admin/ProjeResimEkle">
+                    <input type="hidden" name="PortfolioId" value="@Model.PortfolioId" />
+                    <div class="mb-3">
+                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Görsel Linki (URL)</label>
+                        <input type="url" name="ImageUrl" class="form-control custom-input" placeholder="https://resim-linki.com/foto.jpg" required>
+                        <small style="color: rgba(255,255,255,0.3); font-size: 12px; margin-top: 5px; display: block;">Projenin detay sayfasında ve slider'da gösterilecek resim.</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-top-0 pt-0 pe-4 pb-4">
+                <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal" style="border-radius: 8px;">İptal</button>
+                <button type="submit" form="addImageForm" class="btn" style="background-color: var(--accent-color); color: #fff; border-radius: 8px;">Kaydet</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Tablo ve Buton Efektleri */
+    .btn-add-new { transition: all 0.3s ease; }
+    .btn-add-new:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4) !important; background-color: rgba(16, 185, 129, 0.3) !important; color: white !important;}
+    .custom-table tbody tr:hover { background-color: rgba(255,255,255,0.03) !important; }
+    
+    .btn-action { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; transition: all 0.2s ease; font-size: 13px;}
+    .btn-edit { background-color: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+    .btn-edit:hover { background-color: #10b981; color: white; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3); }
+    .btn-delete { background-color: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+    .btn-delete:hover { background-color: #ef4444; color: white; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3); }
+
+    /* Özel Modal Tasarımı */
+    .custom-modal {
+        background-color: var(--bg-color);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .custom-input {
+        background-color: rgba(0,0,0,0.15) !important;
+        border: 1px solid rgba(255,255,255,0.1) !important;
+        color: var(--text-primary) !important;
+        border-radius: 8px;
+        padding: 10px 15px;
+        transition: all 0.3s ease;
+    }
+    .custom-input:focus {
+        background-color: rgba(0,0,0,0.2) !important;
+        border-color: var(--accent-color) !important;
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15) !important;
+        outline: none;
+    }
+    .custom-input::placeholder { color: rgba(255,255,255,0.2); }
+</style>

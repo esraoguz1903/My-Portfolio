@@ -1,0 +1,51 @@
+@using My_Portfolio.Models.Classes
+@model List<Service>
+@{
+    ViewBag.Title = "ServicesPage";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<body class="services-page">
+
+    <main class="main">
+
+        <!-- Services Section -->
+        <section id="services" class="services section">
+
+            <!-- Section Title -->
+            <div class="container section-title" data-aos="fade-up">
+                <h2>Hizmetlerim</h2>
+            </div><!-- End Section Title -->
+            <div class="container-fluid px-4 px-lg-5" style="max-width: 1400px;" data-aos="fade-up" data-aos-delay="100">
+                <div class="row justify-content-center g-4">
+                    @foreach (var x in Model)
+                    {
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
+                            <div class="service-item" style="height: 100%; display: block; padding: 30px;">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="service-icon me-3" style="display: flex; align-items: center; justify-content: center;">
+                                        <i class="@x.IconClass" style="font-size: 2rem;"></i>
+                                    </div>
+                                    <h3 class="m-0">@x.Title</h3>
+                                </div>
+                                <div class="service-content" style="width: 100%; padding: 0;">
+                                    <p style="text-align: justify; margin: 0;">@x.Description</p>
+                                </div>
+                            </div>
+                        </div><!-- End Service Item -->
+                    }
+                </div>
+            </div>
+        </section><!-- /Services Section -->
+
+    </main>
+
+
+
+</body>
+
+</html>
+

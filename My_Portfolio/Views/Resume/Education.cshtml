@@ -1,0 +1,16 @@
+﻿@using My_Portfolio.Models.Classes
+@model List<Education>
+<!-- Education Section -->
+<div class="resume-item" data-aos="fade-up">
+    <h3 class="resume-title">Eğitim</h3>
+    @foreach (var x in Model){
+    <div class="resume-content">
+        <article class="education-item">
+            <h4>@x.Department</h4>
+            <h5>@x.StartYear - @x.EndYear</h5>
+            <p class="institution"><em>@x.SchoolName</em></p>
+            <p>GPA : @x.Gpa</p>
+        </article>
+    </div>
+    }
+</div><!-- End Education Section -->

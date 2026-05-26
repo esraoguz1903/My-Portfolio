@@ -1,0 +1,333 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Yönetim Paneli</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a; /* Ana arka plan */
+            --sidebar-bg: #1e293b; /* Sidebar arka plan */
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #38bdf8; /* Sitedeki mavi tonlara uygun vurgu rengi */
+            --accent-hover: #0284c7;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Stilleri */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            transition: 0.3s;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-header h3 {
+            color: var(--accent-color);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin: 0;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            border-radius: 8px;
+            margin: 4px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link i {
+            font-size: 1.3rem;
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary);
+            background-color: rgba(56, 189, 248, 0.1);
+            box-shadow: inset 4px 0 0 var(--accent-color);
+        }
+
+        /* Dropdown Stilleri */
+        .nav-item .collapse {
+            background-color: rgba(0,0,0,0.15);
+            border-radius: 8px;
+            margin: 0 15px;
+        }
+
+        .nav-item .collapse .nav-link {
+            padding: 10px 20px 10px 50px;
+            margin: 2px 0;
+            font-size: 14px;
+            box-shadow: none;
+            background-color: transparent;
+        }
+
+        .nav-item .collapse .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-link[data-bs-toggle="collapse"]::after {
+            content: "\F282"; /* Bootstrap Icon Chevron Down */
+            font-family: "bootstrap-icons";
+            margin-left: auto;
+            transition: transform 0.3s;
+        }
+
+        .nav-link[data-bs-toggle="collapse"][aria-expanded="true"]::after {
+            transform: rotate(180deg);
+        }
+
+        /* Alt Butonlar (Görüntüle & Çıkış) */
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 20px 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .btn-sidebar {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-view-site {
+            background-color: rgba(255,255,255,0.05);
+            color: var(--text-primary);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-view-site:hover {
+            background-color: rgba(255,255,255,0.15);
+            color: var(--text-primary);
+        }
+
+        .btn-logout {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-logout:hover {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        /* Ana İçerik (Sağ Taraf) */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* Üst Bar (Topbar) */
+        .topbar {
+            background-color: var(--sidebar-bg);
+            padding: 15px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .topbar-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-profile img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            padding: 2px;
+        }
+
+        /* Sayfa İçeriği Taşıyıcısı */
+        .content-area {
+            background-color: var(--sidebar-bg);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.02);
+            min-height: 600px; /* İçerik yokken de güzel dursun */
+        }
+        
+        /* Özel Kaydırma Çubuğu (Scrollbar) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar (Sol Menü) -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h3>PORTFOLIO</h3>
+            <span style="color: var(--text-secondary); font-size: 13px; letter-spacing: 0.5px;">Yönetim Paneli</span>
+        </div>
+
+        <ul class="nav flex-column mb-auto">
+            <li class="nav-item">
+                <a href="/Admin/Dashboard/" class="nav-link active">
+                    <i class="bi bi-grid-1x2"></i> Dashboard
+                </a>
+            </li>
+            
+            <li class="nav-item">
+                <a href="/Admin/Hakkimda/1" class="nav-link">
+                    <i class="bi bi-person-lines-fill"></i> Hakkımda
+                </a>
+            </li>
+
+            <!-- Özgeçmiş Dropdown -->
+            <li class="nav-item">
+                <a href="#resumeSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="nav-link">
+                    <i class="bi bi-file-earmark-person"></i> Özgeçmiş
+                </a>
+                <div class="collapse" id="resumeSubmenu">
+                    <ul class="nav flex-column">
+                        <li><a href="/Admin/Egitim/" class="nav-link">Eğitim</a></li>
+                        <li><a href="/Admin/Deneyim/" class="nav-link">Deneyimlerim</a></li>
+                        <li><a href="/Admin/Yetenek/" class="nav-link">Yetenekler</a></li>
+                        <li><a href="/Admin/Sertifika/" class="nav-link">Sertifikalarım</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <a href="/Admin/Hizmetler/" class="nav-link">
+                    <i class="bi bi-layers"></i> Hizmetler
+                </a>
+            </li>
+
+            <!-- Portfolyo Dropdown -->
+            <li class="nav-item">
+                <a href="#portfolioSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="nav-link">
+                    <i class="bi bi-briefcase"></i> Portfolyo
+                </a>
+                <div class="collapse" id="portfolioSubmenu">
+                    <ul class="nav flex-column">
+                        <li><a href="/Admin/Projeler/" class="nav-link">Projeler</a></li>
+                        <li><a href="/Admin/ProjeDetay/" class="nav-link">Proje Detayları</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <a href="/Admin/Iletisim/" class="nav-link">
+                    <i class="bi bi-envelope-paper"></i> İletişim
+                </a>
+            </li>
+        </ul>
+
+        <!-- Alt Butonlar -->
+        <div class="sidebar-bottom">
+            <a href="/HomePortfolio/HomePage" target="_blank" class="text-decoration-none">
+                <button class="btn btn-sidebar btn-view-site">
+                    <i class="bi bi-box-arrow-up-right"></i> Siteyi Görüntüle
+                </button>
+            </a>
+            <a href="#" class="text-decoration-none">
+                <button class="btn btn-sidebar btn-logout">
+                    <i class="bi bi-box-arrow-right"></i> Çıkış Yap
+                </button>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content (Sağ İçerik Alanı) -->
+    <main class="main-content">
+        
+        <!-- Topbar -->
+        <header class="topbar">
+            <h4 class="topbar-title">@ViewBag.Title</h4>
+            <div class="user-profile">
+                <div class="text-end d-none d-md-block">
+                    <span class="d-block" style="font-size: 14px; font-weight: 600;">Esra Oğuz</span>
+                    <span class="d-block" style="font-size: 12px; color: var(--accent-color);">Yönetici</span>
+                </div>
+                <!-- Otomatik Profil Resmi Oluşturan API Kullanıldı -->
+                <img src="https://ui-avatars.com/api/?name=Esra+Oguz&background=38bdf8&color=fff&font-size=0.33" alt="Admin">
+            </div>
+        </header>
+
+        <!-- Dinamik İçerik Yükleme Alanı -->
+        <div class="content-area">
+            @RenderBody()
+        </div>
+
+    </main>
+
+    <!-- Bootstrap JS (Dropdown ve Collapse özellikleri için zorunludur) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
