@@ -1,0 +1,147 @@
+@using My_Portfolio.Models.Classes
+@model List<Comment>
+@{
+    ViewBag.Title = "Yorumlar";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Sayfa Başlığı ve Aksiyon Butonu -->
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-3 border-bottom" style="border-color: rgba(255,255,255,0.05) !important;">
+    <div class="mb-3 mb-md-0">
+        <h2 style="font-weight: 700; color: var(--text-primary); margin-bottom: 5px;">Yorum Yönetimi</h2>
+        <p style="color: var(--text-secondary); margin: 0; font-size: 15px;">Site üzerinden yapılan yorumları (referansları) buradan onaylayabilir veya silebilirsiniz.</p>
+    </div>
+</div>
+
+<!-- Yorumlar Tablosu -->
+<div class="card border-0" style="background-color: rgba(255,255,255,0.02); border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table custom-table table-hover mb-0" style="color: var(--text-primary); border-collapse: separate; border-spacing: 0;">
+                <thead style="background-color: rgba(255,255,255,0.03);">
+                    <tr>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); border-top-left-radius: 15px;">Kişi Bilgisi</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05);">Yorum Özeti</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: center;">Durum</th>
+                        <th style="color: var(--text-secondary); font-weight: 600; font-size: 14px; padding: 18px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: right; border-top-right-radius: 15px; white-space: nowrap;">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var x in Model)
+                    {
+                        <tr style="transition: all 0.3s ease; @(x.IsApproved ? "" : "background-color: rgba(239, 68, 68, 0.05);")">
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-box me-3" style="width: 40px; height: 40px; background-color: rgba(0,0,0,0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent-color, #0d6efd);">
+                                        <i class="bi bi-person-fill" style="font-size: 18px;"></i>
+                                    </div>
+                                    <div>
+                                        <h6 style="margin: 0; font-weight: 600; font-size: 15px;">@x.FullName</h6>
+                                        <small style="color: var(--text-secondary);">@x.Profession | @x.Rating Yıldız</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                <span style="font-size: 14px; color: var(--text-secondary);">
+                                    @(x.CommentText.Length > 50 ? x.CommentText.Substring(0, 50) + "..." : x.CommentText)
+                                </span>
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02); text-align: center;">
+                                @if (x.IsApproved)
+                                {
+                                    <span class="badge" style="background-color: rgba(16, 185, 129, 0.1); color: #10b981; padding: 8px 12px; border-radius: 6px; font-weight: 500;">Onaylı</span>
+                                }
+                                else
+                                {
+                                    <span class="badge" style="background-color: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 8px 12px; border-radius: 6px; font-weight: 500;">Onay Bekliyor</span>
+                                }
+                            </td>
+                            <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02); text-align: right; white-space: nowrap;">
+                                <button type="button" class="btn btn-sm btn-action btn-info me-2" data-bs-toggle="modal" data-bs-target="#viewCommentModal_@x.Id" title="Görüntüle">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                
+                                @if (x.IsApproved)
+                                {
+                                    <a href="/Admin/YorumKaldir/@x.Id" class="btn btn-sm btn-action btn-warning me-2" title="Yayından Kaldır">
+                                        <i class="bi bi-x-circle"></i>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="/Admin/YorumOnayla/@x.Id" class="btn btn-sm btn-action btn-success me-2" title="Onayla">
+                                        <i class="bi bi-check-circle"></i>
+                                    </a>
+                                }
+
+                                <a href="/Admin/YorumSil/@x.Id" class="btn btn-sm btn-action btn-delete" title="Sil" onclick="return confirm('Bu yorumu kalıcı olarak silmek istediğinize emin misiniz?');">
+                                    <i class="bi bi-trash3"></i>
+                                </a>
+                            </td>
+                        </tr>
+
+                        <!-- ========================================== -->
+                        <!-- YORUM GÖRÜNTÜLE MODALI (POPUP)             -->
+                        <!-- ========================================== -->
+                        <div class="modal fade" id="viewCommentModal_@x.Id" tabindex="-1" aria-labelledby="viewCommentModalLabel_@x.Id" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content custom-modal">
+                                    <div class="modal-header border-bottom-0 pb-0">
+                                        <h5 class="modal-title" id="viewCommentModalLabel_@x.Id" style="font-weight: 700; color: var(--text-primary);">
+                                            <i class="bi bi-chat-quote me-2 text-info"></i>Yorum Detayı
+                                        </h5>
+                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body p-4">
+                                        <div style="background-color: rgba(255,255,255,0.05); border-radius: 10px; padding: 20px;">
+                                            <h5 style="color: var(--text-primary); margin-bottom: 5px;">@x.FullName</h5>
+                                            <p style="color: var(--accent-color); font-size: 14px; margin-bottom: 15px;">@x.Profession</p>
+                                            <div style="margin-bottom: 15px;">
+                                                @for (int i = 0; i < x.Rating; i++)
+                                                {
+                                                    <i class="bi bi-star-fill text-warning"></i>
+                                                }
+                                                @for (int i = x.Rating; i < 5; i++)
+                                                {
+                                                    <i class="bi bi-star text-secondary"></i>
+                                                }
+                                            </div>
+                                            <p style="color: var(--text-secondary); font-style: italic; line-height: 1.6;">
+                                                "@x.CommentText"
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer border-top-0 pt-0 pe-4 pb-4 justify-content-center">
+                                        <button type="button" class="btn btn-outline-light w-100" data-bs-dismiss="modal" style="border-radius: 8px;">Kapat</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .custom-table tbody tr:hover { background-color: rgba(255,255,255,0.03) !important; }
+    
+    .btn-action { width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; transition: all 0.2s ease; }
+    .btn-info { background-color: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.2); }
+    .btn-info:hover { background-color: #38bdf8; color: white; box-shadow: 0 4px 10px rgba(56, 189, 248, 0.3); }
+    .btn-success { background-color: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+    .btn-success:hover { background-color: #10b981; color: white; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3); }
+    .btn-warning { background-color: rgba(245, 158, 11, 0.1); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.2); }
+    .btn-warning:hover { background-color: #f59e0b; color: white; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3); }
+    .btn-delete { background-color: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+    .btn-delete:hover { background-color: #ef4444; color: white; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3); }
+
+    /* Özel Modal Tasarımı */
+    .custom-modal {
+        background-color: var(--bg-color);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+</style>

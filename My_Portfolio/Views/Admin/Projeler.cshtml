@@ -75,7 +75,7 @@
                                 }
                             </td>
                             <td style="padding: 18px 25px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02); text-align: right;">
-                                <a href="#" class="btn btn-sm btn-action btn-detail me-2" title="Proje Detaylarını Yönet">
+                                <a href="/Admin/ProjeDetay/@x.Id" class="btn btn-sm btn-action btn-detail me-2" title="Proje Detaylarını Yönet">
                                     <i class="bi bi-images"></i>
                                 </a>
                                 <button type="button" class="btn btn-sm btn-action btn-edit me-2" data-bs-toggle="modal" data-bs-target="#editProjectModal_@x.Id" title="Düzenle">
@@ -98,7 +98,7 @@
                                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
                                     <div class="modal-body p-4">
-                                        <form id="editForm_@x.Id" method="post" action="/Admin/ProjeGuncelle">
+                                        <form id="editForm_@x.Id" method="post" action="/Admin/ProjeGuncelle" enctype="multipart/form-data">
                                             <input type="hidden" name="Id" value="@x.Id" />
                                             <div class="row g-4">
                                                 <div class="col-lg-6">
@@ -125,8 +125,15 @@
                                                     </div>
 
                                                     <div class="mb-3">
-                                                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Kapak Görseli URL</label>
-                                                        <input type="url" name="ImageUrl" class="form-control custom-input" value="@x.ImageUrl">
+                                                        <label class="form-label w-100" style="color: var(--text-secondary); font-weight: 500; font-size: 13px;">Kapak Görseli Yükle</label>
+                                                        <div class="drag-drop-zone" onclick="document.getElementById('uploadImage_edit_@x.Id').click()" style="border: 2px dashed rgba(255,255,255,0.2); border-radius: 10px; background-color: rgba(0,0,0,0.1); padding: 15px; text-align: center; cursor: pointer;">
+                                                            <div class="drag-drop-text" style="color: var(--text-secondary); font-size: 12px; pointer-events: none;">
+                                                                <i class="bi bi-cloud-arrow-up" style="font-size: 1.5rem; color: var(--accent-color);"></i><br/>
+                                                                <span id="fileNameDisplay_edit_@x.Id">Görsel seçin veya sürükleyin</span>
+                                                            </div>
+                                                        </div>
+                                                        <input type="file" id="uploadImage_edit_@x.Id" name="uploadImage" style="display: none;" accept="image/*" onchange="document.getElementById('fileNameDisplay_edit_@x.Id').innerText = this.files[0] ? this.files[0].name : 'Görsel seçin veya sürükleyin'">
+                                                        <input type="hidden" name="ImageUrl" value="@x.ImageUrl">
                                                     </div>
                                                 </div>
 
@@ -183,7 +190,7 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
-                <form id="addForm" method="post" action="/Admin/ProjeEkle">
+                <form id="addForm" method="post" action="/Admin/ProjeEkle" enctype="multipart/form-data">
                     <div class="row g-4">
                         <!-- Sol Kolon: Temel Bilgiler -->
                         <div class="col-lg-6">
@@ -211,8 +218,14 @@
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Kapak Görseli URL</label>
-                                <input type="url" name="ImageUrl" class="form-control custom-input" placeholder="https://resim-adresi.com/kapak.jpg">
+                                <label class="form-label w-100" style="color: var(--text-secondary); font-weight: 500; font-size: 13px;">Kapak Görseli Yükle</label>
+                                <div class="drag-drop-zone" onclick="document.getElementById('uploadImage_add').click()" style="border: 2px dashed rgba(255,255,255,0.2); border-radius: 10px; background-color: rgba(0,0,0,0.1); padding: 15px; text-align: center; cursor: pointer;">
+                                    <div class="drag-drop-text" style="color: var(--text-secondary); font-size: 12px; pointer-events: none;">
+                                        <i class="bi bi-cloud-arrow-up" style="font-size: 1.5rem; color: var(--accent-color);"></i><br/>
+                                        <span id="fileNameDisplay_add">Görsel seçin veya sürükleyin</span>
+                                    </div>
+                                </div>
+                                <input type="file" id="uploadImage_add" name="uploadImage" style="display: none;" accept="image/*" onchange="document.getElementById('fileNameDisplay_add').innerText = this.files[0] ? this.files[0].name : 'Görsel seçin veya sürükleyin'">
                             </div>
                         </div>
 

@@ -41,8 +41,8 @@
 
             <nav id="navmenu" class="navmenu">
                 <ul>
-                    @{ 
-                        var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? ""; 
+                    @{
+                        var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
                     }
                     <li><a href="/HomePortfolio/HomePage" class="@(currentController == "HomePortfolio" ? "active" : "")">Anasayfa</a></li>
                     <li><a href="/About/AboutPage" class="@(currentController == "About" ? "active" : "")">Hakk&#305;m&#305;zda</a></li>
@@ -55,10 +55,8 @@
             </nav>
 
             <div class="header-social-links">
-                <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-                <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-                <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-                <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+                <a href="https://github.com/esraoguz1903" target="_blank" class="github"><i class="bi bi-github"></i></a>
+                <a href="https://www.linkedin.com/in/esraogz/" target="_blank" class="linkedin"><i class="bi bi-linkedin"></i></a>
             </div>
 
         </div>
@@ -69,18 +67,14 @@
     <footer id="footer" class="footer">
 
         <div class="container">
-            <div class="copyright text-center ">
-                <p>© <span>Copyright</span> <strong class="px-1 sitename">FolioOne</strong> <span>All Rights Reserved<br></span></p>
+            <div class="credits">
+                <p>&copy;Esra Oğuz. Tüm hakları saklıdır.
             </div>
             <div class="social-links d-flex justify-content-center">
-                <a href=""><i class="bi bi-twitter-x"></i></a>
-                <a href=""><i class="bi bi-facebook"></i></a>
-                <a href=""><i class="bi bi-instagram"></i></a>
-                <a href=""><i class="bi bi-linkedin"></i></a>
+                <a href="https://github.com/esraoguz1903" target="_blank"><i class="bi bi-github"></i></a>
+                <a href="https://www.linkedin.com/in/esraogz/" target="_blank"><i class="bi bi-linkedin"></i></a>
             </div>
-            <div class="credits">
-                Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> | <a href="https://bootstrapmade.com/tools/">DevTools</a>
-            </div>
+
         </div>
 
     </footer>

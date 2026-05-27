@@ -97,15 +97,22 @@
                                                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body p-4">
-                                                    <form id="editImageForm_@img.Id" method="post" action="/Admin/ProjeResimGuncelle">
+                                                    <form id="editImageForm_@img.Id" method="post" action="/Admin/ProjeResimGuncelle" enctype="multipart/form-data">
                                                         <input type="hidden" name="Id" value="@img.Id" />
                                                         <input type="hidden" name="PortfolioId" value="@Model.PortfolioId" />
                                                         <div class="mb-3 text-center">
                                                             <img src="@img.ImageUrl" style="width: 150px; height: 100px; object-fit: cover; border-radius: 8px; border: 2px solid rgba(255,255,255,0.1); margin-bottom: 15px;">
                                                         </div>
                                                         <div class="mb-3">
-                                                            <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Görsel Linki (URL)</label>
-                                                            <input type="url" name="ImageUrl" class="form-control custom-input" value="@img.ImageUrl" required>
+                                                            <label class="form-label w-100" style="color: var(--text-secondary); font-weight: 500; font-size: 13px;">Görsel Yükle (Değiştirmek için)</label>
+                                                            <div class="drag-drop-zone" onclick="document.getElementById('uploadImage_edit_img_@img.Id').click()" style="border: 2px dashed rgba(255,255,255,0.2); border-radius: 10px; background-color: rgba(0,0,0,0.1); padding: 15px; text-align: center; cursor: pointer;">
+                                                                <div class="drag-drop-text" style="color: var(--text-secondary); font-size: 12px; pointer-events: none;">
+                                                                    <i class="bi bi-cloud-arrow-up" style="font-size: 1.5rem; color: var(--accent-color);"></i><br/>
+                                                                    <span id="fileNameDisplay_edit_img_@img.Id">Görsel seçin veya sürükleyin</span>
+                                                                </div>
+                                                            </div>
+                                                            <input type="file" id="uploadImage_edit_img_@img.Id" name="uploadImage" style="display: none;" accept="image/*" onchange="document.getElementById('fileNameDisplay_edit_img_@img.Id').innerText = this.files[0] ? this.files[0].name : 'Görsel seçin veya sürükleyin'">
+                                                            <input type="hidden" name="ImageUrl" value="@img.ImageUrl">
                                                         </div>
                                                     </form>
                                                 </div>
@@ -138,11 +145,17 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
-                <form id="addImageForm" method="post" action="/Admin/ProjeResimEkle">
+                <form id="addImageForm" method="post" action="/Admin/ProjeResimEkle" enctype="multipart/form-data">
                     <input type="hidden" name="PortfolioId" value="@Model.PortfolioId" />
                     <div class="mb-3">
-                        <label class="form-label" style="color: var(--text-secondary); font-size: 14px;">Görsel Linki (URL)</label>
-                        <input type="url" name="ImageUrl" class="form-control custom-input" placeholder="https://resim-linki.com/foto.jpg" required>
+                        <label class="form-label w-100" style="color: var(--text-secondary); font-weight: 500; font-size: 13px;">Görsel Yükle</label>
+                        <div class="drag-drop-zone" onclick="document.getElementById('uploadImage_add_img').click()" style="border: 2px dashed rgba(255,255,255,0.2); border-radius: 10px; background-color: rgba(0,0,0,0.1); padding: 15px; text-align: center; cursor: pointer;">
+                            <div class="drag-drop-text" style="color: var(--text-secondary); font-size: 12px; pointer-events: none;">
+                                <i class="bi bi-cloud-arrow-up" style="font-size: 1.5rem; color: var(--accent-color);"></i><br/>
+                                <span id="fileNameDisplay_add_img">Görsel seçin veya sürükleyin</span>
+                            </div>
+                        </div>
+                        <input type="file" id="uploadImage_add_img" name="uploadImage" style="display: none;" accept="image/*" onchange="document.getElementById('fileNameDisplay_add_img').innerText = this.files[0] ? this.files[0].name : 'Görsel seçin veya sürükleyin'" required>
                         <small style="color: rgba(255,255,255,0.3); font-size: 12px; margin-top: 5px; display: block;">Projenin detay sayfasında ve slider'da gösterilecek resim.</small>
                     </div>
                 </form>

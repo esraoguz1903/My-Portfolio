@@ -236,55 +236,63 @@
         </div>
 
         <ul class="nav flex-column mb-auto">
+            @{
+                var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+            }
             <li class="nav-item">
-                <a href="/Admin/Dashboard/" class="nav-link active">
+                <a href="/Admin/Dashboard/" class="nav-link @(currentAction == "Dashboard" ? "active" : "")">
                     <i class="bi bi-grid-1x2"></i> Dashboard
                 </a>
             </li>
             
             <li class="nav-item">
-                <a href="/Admin/Hakkimda/1" class="nav-link">
+                <a href="/Admin/Hakkimda/1" class="nav-link @(currentAction == "Hakkimda" ? "active" : "")">
                     <i class="bi bi-person-lines-fill"></i> Hakkımda
                 </a>
             </li>
 
             <!-- Özgeçmiş Dropdown -->
             <li class="nav-item">
-                <a href="#resumeSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="nav-link">
+                <a href="#resumeSubmenu" data-bs-toggle="collapse" aria-expanded="@(new[] { "Egitim", "Deneyim", "Yetenek", "Sertifika" }.Contains(currentAction) ? "true" : "false")" class="nav-link @(new[] { "Egitim", "Deneyim", "Yetenek", "Sertifika" }.Contains(currentAction) ? "active" : "")">
                     <i class="bi bi-file-earmark-person"></i> Özgeçmiş
                 </a>
-                <div class="collapse" id="resumeSubmenu">
+                <div class="collapse @(new[] { "Egitim", "Deneyim", "Yetenek", "Sertifika" }.Contains(currentAction) ? "show" : "")" id="resumeSubmenu">
                     <ul class="nav flex-column">
-                        <li><a href="/Admin/Egitim/" class="nav-link">Eğitim</a></li>
-                        <li><a href="/Admin/Deneyim/" class="nav-link">Deneyimlerim</a></li>
-                        <li><a href="/Admin/Yetenek/" class="nav-link">Yetenekler</a></li>
-                        <li><a href="/Admin/Sertifika/" class="nav-link">Sertifikalarım</a></li>
+                        <li><a href="/Admin/Egitim/" class="nav-link @(currentAction == "Egitim" ? "text-info" : "")">Eğitim</a></li>
+                        <li><a href="/Admin/Deneyim/" class="nav-link @(currentAction == "Deneyim" ? "text-info" : "")">Deneyimlerim</a></li>
+                        <li><a href="/Admin/Yetenek/" class="nav-link @(currentAction == "Yetenek" ? "text-info" : "")">Yetenekler</a></li>
+                        <li><a href="/Admin/Sertifika/" class="nav-link @(currentAction == "Sertifika" ? "text-info" : "")">Sertifikalarım</a></li>
                     </ul>
                 </div>
             </li>
 
             <li class="nav-item">
-                <a href="/Admin/Hizmetler/" class="nav-link">
+                <a href="/Admin/Hizmetler/" class="nav-link @(currentAction == "Hizmetler" ? "active" : "")">
                     <i class="bi bi-layers"></i> Hizmetler
                 </a>
             </li>
 
             <!-- Portfolyo Dropdown -->
             <li class="nav-item">
-                <a href="#portfolioSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="nav-link">
+                <a href="#portfolioSubmenu" data-bs-toggle="collapse" aria-expanded="@(new[] { "Projeler", "ProjeDetay" }.Contains(currentAction) ? "true" : "false")" class="nav-link @(new[] { "Projeler", "ProjeDetay" }.Contains(currentAction) ? "active" : "")">
                     <i class="bi bi-briefcase"></i> Portfolyo
                 </a>
-                <div class="collapse" id="portfolioSubmenu">
+                <div class="collapse @(new[] { "Projeler", "ProjeDetay" }.Contains(currentAction) ? "show" : "")" id="portfolioSubmenu">
                     <ul class="nav flex-column">
-                        <li><a href="/Admin/Projeler/" class="nav-link">Projeler</a></li>
-                        <li><a href="/Admin/ProjeDetay/" class="nav-link">Proje Detayları</a></li>
+                        <li><a href="/Admin/Projeler/" class="nav-link @(currentAction == "Projeler" ? "text-info" : "")">Projeler</a></li>
                     </ul>
                 </div>
             </li>
 
             <li class="nav-item">
-                <a href="/Admin/Iletisim/" class="nav-link">
+                <a href="/Admin/Iletisim/" class="nav-link @(currentAction == "Iletisim" ? "active" : "")">
                     <i class="bi bi-envelope-paper"></i> İletişim
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="/Admin/Yorumlar/" class="nav-link @(currentAction == "Yorumlar" ? "active" : "")">
+                    <i class="bi bi-chat-quote"></i> Yorumlar
                 </a>
             </li>
         </ul>

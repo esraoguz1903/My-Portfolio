@@ -62,6 +62,79 @@
             </div>
         </section><!-- /About Section -->
 
+        <!-- Yorum Yapma Section -->
+        <section id="make-comment" class="make-comment section" style="background-color: transparent; padding-top: 40px; padding-bottom: 40px;">
+            <div class="container" data-aos="fade-up">
+                <div class="section-title mb-4">
+                    <h2 style="color: #fff;">Yorum Yap</h2>
+                    <p style="color: rgba(255,255,255,0.7);">Çalışmalarım hakkında düşüncelerinizi paylaşabilirsiniz.</p>
+                </div>
+                
+                @if (TempData["CommentSuccess"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert" style="background-color: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.2); color: #10b981;">
+                        <i class="bi bi-check-circle me-2"></i> @TempData["CommentSuccess"]
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <form action="/About/MakeComment" method="post" class="p-4 rounded custom-dark-form">
+                            <div class="row gy-3">
+                                <div class="col-md-6">
+                                    <label for="FullName" class="form-label" style="font-weight: 500; color: rgba(255,255,255,0.8);">Adınız Soyadınız</label>
+                                    <input type="text" class="form-control dark-input" name="FullName" id="FullName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="Profession" class="form-label" style="font-weight: 500; color: rgba(255,255,255,0.8);">Mesleğiniz / Unvanınız</label>
+                                    <input type="text" class="form-control dark-input" name="Profession" id="Profession" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="Rating" class="form-label" style="font-weight: 500; color: rgba(255,255,255,0.8);">Değerlendirme Puanınız (1-5)</label>
+                                    <select class="form-select dark-input" name="Rating" id="Rating" required>
+                                        <option value="5" style="color: #000;">⭐⭐⭐⭐⭐ (5 - Harika)</option>
+                                        <option value="4" style="color: #000;">⭐⭐⭐⭐ (4 - Çok İyi)</option>
+                                        <option value="3" style="color: #000;">⭐⭐⭐ (3 - İyi)</option>
+                                        <option value="2" style="color: #000;">⭐⭐ (2 - İdare Eder)</option>
+                                        <option value="1" style="color: #000;">⭐ (1 - Kötü)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="CommentText" class="form-label" style="font-weight: 500; color: rgba(255,255,255,0.8);">Yorumunuz</label>
+                                    <textarea class="form-control dark-input" name="CommentText" id="CommentText" rows="4" required></textarea>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+                                    <button type="submit" class="btn btn-primary" style="padding: 10px 40px; border-radius: 30px; font-weight: 600; letter-spacing: 1px; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);">Yorumu Gönder</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <style>
+                .custom-dark-form {
+                    background: rgba(255, 255, 255, 0.03);
+                    backdrop-filter: blur(10px);
+                    border: 1px solid rgba(255, 255, 255, 0.05);
+                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+                }
+                .dark-input {
+                    background-color: rgba(255, 255, 255, 0.05) !important;
+                    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                    color: #fff !important;
+                    border-radius: 8px;
+                    padding: 10px 15px;
+                    transition: all 0.3s ease;
+                }
+                .dark-input:focus {
+                    background-color: rgba(255, 255, 255, 0.08) !important;
+                    border-color: var(--accent-color, #38bdf8) !important;
+                    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15) !important;
+                }
+            </style>
+        </section>
+
         @Html.Action("Comment", "About")
 
     </main>

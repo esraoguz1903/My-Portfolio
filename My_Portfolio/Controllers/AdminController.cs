@@ -5,11 +5,31 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using System.IO;
 
 namespace My_Portfolio.Controllers
 {
     public class AdminController : Controller
     {
+        private string SaveImage(HttpPostedFileBase file)
+        {
+            if (file != null && file.ContentLength > 0)
+            {
+                var directory = Server.MapPath("~/Content/Uploads/");
+                if (!Directory.Exists(directory))
+                {
+                    Directory.CreateDirectory(directory);
+                }
+
+                var extension = Path.GetExtension(file.FileName);
+                var fileName = Guid.NewGuid().ToString() + extension;
+                var path = Path.Combine(directory, fileName);
+                file.SaveAs(path);
+                return "/Content/Uploads/" + fileName;
+            }
+            return null;
+        }
+
         // GET: Admin
         Context c = new Context();
         public ActionResult Dashboard()
@@ -23,7 +43,7 @@ namespace My_Portfolio.Controllers
             return View(degerler);
         }
         [HttpPost]
-        public ActionResult Hakkimda(About p) //About p parametresi viewden gelen değerleri tutuyor. c nesnesi de tablonun içindeki değerleri tutuyor.
+        public ActionResult Hakkimda(About p, HttpPostedFileBase uploadImage) //About p parametresi viewden gelen değerleri tutuyor. c nesnesi de tablonun içindeki değerleri tutuyor.
         {
             var deger = c.Abouts.Find(p.Id); //deger değişkeni artık viewden gelen değerlerin id sini veritabanından buluyor ve vt de o değerlere ait id yi tutuyor.
             deger.FullName = p.FullName;
@@ -33,7 +53,16 @@ namespace My_Portfolio.Controllers
             deger.Degree = p.Degree;
             deger.City = p.City;
             deger.Description = p.Description;
-            deger.PhotoUrl = p.PhotoUrl;
+            
+            var savedPath = SaveImage(uploadImage);
+            if (!string.IsNullOrEmpty(savedPath))
+            {
+                deger.PhotoUrl = savedPath;
+            }
+            else if (!string.IsNullOrEmpty(p.PhotoUrl))
+            {
+                deger.PhotoUrl = p.PhotoUrl;
+            }
 
             c.SaveChanges();
             return RedirectToAction("Hakkimda");
@@ -225,8 +254,13 @@ namespace My_Portfolio.Controllers
         }
 
         [HttpPost]
-        public ActionResult ProjeEkle(Portfolio p)
+        public ActionResult ProjeEkle(Portfolio p, HttpPostedFileBase uploadImage)
         {
+            var savedPath = SaveImage(uploadImage);
+            if (!string.IsNullOrEmpty(savedPath))
+            {
+                p.ImageUrl = savedPath;
+            }
             projectRepository.TAdd(p);
             return RedirectToAction("Projeler");
         }
@@ -239,13 +273,23 @@ namespace My_Portfolio.Controllers
         }
 
         [HttpPost]
-        public ActionResult ProjeGuncelle(Portfolio p)
+        public ActionResult ProjeGuncelle(Portfolio p, HttpPostedFileBase uploadImage)
         {
             Portfolio s = projectRepository.Find(x => x.Id == p.Id);
             s.ProjectName = p.ProjectName;
             s.ProjectTypeId = p.ProjectTypeId;
             s.ProgrammingLang = p.ProgrammingLang;
-            s.ImageUrl = p.ImageUrl;
+            
+            var savedPath = SaveImage(uploadImage);
+            if (!string.IsNullOrEmpty(savedPath))
+            {
+                s.ImageUrl = savedPath;
+            }
+            else if (!string.IsNullOrEmpty(p.ImageUrl))
+            {
+                s.ImageUrl = p.ImageUrl;
+            }
+
             s.Description = p.Description;
             s.GithubUrl = p.GithubUrl;
             s.LiveUrl = p.LiveUrl;
@@ -256,13 +300,18 @@ namespace My_Portfolio.Controllers
         ProjectDetailRepository projectDetailRepository = new ProjectDetailRepository();
         ProjectDetailImagesRepository projectDetailImagesRepository = new ProjectDetailImagesRepository();
 
-        public ActionResult ProjeDetay(int id)
+        public ActionResult ProjeDetay(int? id)
         {
+            if (id == null)
+            {
+                return RedirectToAction("Projeler");
+            }
+            
             ViewBag.PortfolioId = id;
             var detail = projectDetailRepository.Find(x => x.PortfolioId == id);
             if (detail == null)
             {
-                detail = new PortfolioDetail { PortfolioId = id };
+                detail = new PortfolioDetail { PortfolioId = id.Value };
             }
             
             var images = projectDetailImagesRepository.Listele(x => x.PortfolioId == id);
@@ -290,17 +339,32 @@ namespace My_Portfolio.Controllers
         }
 
         [HttpPost]
-        public ActionResult ProjeResimEkle(PortfolioDetailImages p)
+        public ActionResult ProjeResimEkle(PortfolioDetailImages p, HttpPostedFileBase uploadImage)
         {
+            var savedPath = SaveImage(uploadImage);
+            if (!string.IsNullOrEmpty(savedPath))
+            {
+                p.ImageUrl = savedPath;
+            }
             projectDetailImagesRepository.TAdd(p);
             return RedirectToAction("ProjeDetay", new { id = p.PortfolioId });
         }
 
         [HttpPost]
-        public ActionResult ProjeResimGuncelle(PortfolioDetailImages p)
+        public ActionResult ProjeResimGuncelle(PortfolioDetailImages p, HttpPostedFileBase uploadImage)
         {
             var img = projectDetailImagesRepository.Find(x => x.Id == p.Id);
-            img.ImageUrl = p.ImageUrl;
+            
+            var savedPath = SaveImage(uploadImage);
+            if (!string.IsNullOrEmpty(savedPath))
+            {
+                img.ImageUrl = savedPath;
+            }
+            else if (!string.IsNullOrEmpty(p.ImageUrl))
+            {
+                img.ImageUrl = p.ImageUrl;
+            }
+            
             projectDetailImagesRepository.TUpdate(img);
             return RedirectToAction("ProjeDetay", new { id = p.PortfolioId });
         }
@@ -325,6 +389,37 @@ namespace My_Portfolio.Controllers
             var message = contactRepository.Find(x => x.Id == id);
             contactRepository.TRemove(message);
             return RedirectToAction("Iletisim");
+        }
+
+        //--------------- ADMİN PANELDE YORUM İŞLEMLERİ ------------------
+        CommentRepository commentRepository = new CommentRepository();
+        public ActionResult Yorumlar()
+        {
+            var yorumlar = commentRepository.Listele();
+            return View(yorumlar);
+        }
+
+        public ActionResult YorumOnayla(int id)
+        {
+            var yorum = commentRepository.Find(x => x.Id == id);
+            yorum.IsApproved = true;
+            commentRepository.TUpdate(yorum);
+            return RedirectToAction("Yorumlar");
+        }
+
+        public ActionResult YorumKaldir(int id)
+        {
+            var yorum = commentRepository.Find(x => x.Id == id);
+            yorum.IsApproved = false;
+            commentRepository.TUpdate(yorum);
+            return RedirectToAction("Yorumlar");
+        }
+
+        public ActionResult YorumSil(int id)
+        {
+            var yorum = commentRepository.Find(x => x.Id == id);
+            commentRepository.TRemove(yorum);
+            return RedirectToAction("Yorumlar");
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using My_Portfolio.Models.Classes;
+using My_Portfolio.Models.Classes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,8 +19,18 @@ namespace My_Portfolio.Controllers
 
         public PartialViewResult Comment()
         {
-            var degerler = c.Comments.ToList();
+            var degerler = c.Comments.Where(x => x.IsApproved).ToList();
             return PartialView(degerler);
+        }
+
+        [HttpPost]
+        public ActionResult MakeComment(Comment p)
+        {
+            p.IsApproved = false;
+            c.Comments.Add(p);
+            c.SaveChanges();
+            TempData["CommentSuccess"] = "Yorumunuz başarıyla alındı. Yönetici onayından sonra yayınlanacaktır.";
+            return RedirectToAction("AboutPage");
         }
     }
 }

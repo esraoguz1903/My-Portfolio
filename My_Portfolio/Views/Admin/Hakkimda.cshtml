@@ -25,7 +25,7 @@
         <div class="card border-0" style="background-color: rgba(255,255,255,0.02); border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
             <div class="card-body p-4 p-md-5">
                 
-                <form id="aboutForm" action="" method="post">
+                <form id="aboutForm" action="" method="post" enctype="multipart/form-data">
                     <input type="hidden" name="Id" value="@Model.Id" />
                     <div class="row g-4">
                         <!-- Ad Soyad -->
@@ -86,7 +86,14 @@
                 <h6 style="color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; font-size: 13px;">Profil Fotoğrafı</h6>
                 
                 <div class="position-relative d-inline-block mb-3">
-                    <img src="https://ui-avatars.com/api/?name=Esra+Oguz&background=38bdf8&color=fff&size=150" alt="Profile" class="rounded-circle" style="width: 150px; height: 150px; object-fit: cover; border: 3px solid rgba(56, 189, 248, 0.3); padding: 5px;">
+                    @if (!string.IsNullOrEmpty(Model.PhotoUrl))
+                    {
+                        <img src="@Model.PhotoUrl" alt="Profile" class="rounded-circle" style="width: 150px; height: 150px; object-fit: cover; border: 3px solid rgba(56, 189, 248, 0.3); padding: 5px;">
+                    }
+                    else
+                    {
+                        <img src="https://ui-avatars.com/api/?name=Esra+Oguz&background=38bdf8&color=fff&size=150" alt="Profile" class="rounded-circle" style="width: 150px; height: 150px; object-fit: cover; border: 3px solid rgba(56, 189, 248, 0.3); padding: 5px;">
+                    }
                     <button class="btn btn-sm btn-primary position-absolute bottom-0 end-0 rounded-circle" style="width: 35px; height: 35px; background-color: var(--accent-color); border: none;">
                         <i class="bi bi-camera-fill"></i>
                     </button>
@@ -94,9 +101,17 @@
                 
                 <p style="font-size: 13px; color: rgba(255,255,255,0.4);">Önerilen boyut: 500x500px. Sadece JPG veya PNG formatı desteklenir.</p>
                 
-                <div class="mt-3">
-                    <label class="form-label w-100 text-start" style="color: var(--text-secondary); font-weight: 500; font-size: 13px;">Resim URL (Alternatif)</label>
-                    <input type="text" name="PhotoUrl" form="aboutForm" class="form-control custom-input form-control-sm" placeholder="https://resim-linki.com/resim.jpg" value="https://ui-avatars.com/api/?name=Esra+Oguz&background=38bdf8&color=fff&size=150">
+                <div class="mt-3 text-start">
+                    <label class="form-label w-100" style="color: var(--text-secondary); font-weight: 500; font-size: 13px;">Fotoğraf Yükle (Sürükle veya Seç)</label>
+                    <div class="drag-drop-zone" id="dragDropZone" onclick="document.getElementById('uploadImage').click()">
+                        <div class="drag-drop-text">
+                            <i class="bi bi-cloud-arrow-up" style="font-size: 2rem; color: var(--accent-color);"></i><br/>
+                            <span id="fileNameDisplay">Görseli buraya sürükleyin veya seçin</span>
+                        </div>
+                    </div>
+                    <input type="file" id="uploadImage" name="uploadImage" form="aboutForm" style="display: none;" accept="image/*" onchange="document.getElementById('fileNameDisplay').innerText = this.files[0] ? this.files[0].name : 'Görseli buraya sürükleyin veya seçin'">
+                    
+                    <input type="hidden" name="PhotoUrl" value="@Model.PhotoUrl">
                 </div>
             </div>
         </div>
@@ -167,4 +182,49 @@
         box-shadow: 0 6px 15px rgba(56, 189, 248, 0.4) !important;
         background-color: var(--accent-hover) !important;
     }
+
+    /* Drag and Drop Tasarımı */
+    .drag-drop-zone {
+        border: 2px dashed rgba(255,255,255,0.2);
+        border-radius: 10px;
+        background-color: rgba(0,0,0,0.1);
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .drag-drop-zone:hover, .drag-drop-zone.dragover {
+        border-color: var(--accent-color);
+        background-color: rgba(56, 189, 248, 0.05);
+    }
+    .drag-drop-text {
+        color: var(--text-secondary);
+        font-size: 13px;
+        pointer-events: none;
+    }
 </style>
+
+<script>
+    const dropZone = document.getElementById('dragDropZone');
+    const fileInput = document.getElementById('uploadImage');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+
+    dropZone.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+            fileNameDisplay.innerText = e.dataTransfer.files[0].name;
+        }
+    });
+</script>
